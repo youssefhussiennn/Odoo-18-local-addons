@@ -5,3 +5,4 @@ from . import vendor_quote_history
 # from . import vendor_rfq
 from . import purchase_order
 # from . import purchase_order_line
+from . import purchase_requisition_line

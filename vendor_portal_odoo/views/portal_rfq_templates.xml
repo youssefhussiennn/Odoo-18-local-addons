@@ -229,7 +229,7 @@
                         <t t-foreach="order_lines" t-as="line">
                             <tr>
                                 <td>
-                                    <span t-esc="line.product_id.name"/>
+                                    <span t-esc="line.product_id.display_name"/>
                                 </td>
 
                                 <td>

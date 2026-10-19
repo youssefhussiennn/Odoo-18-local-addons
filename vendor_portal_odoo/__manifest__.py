@@ -12,7 +12,7 @@
     'company': 'Cybrosys Techno Solutions',
     'maintainer': 'Cybrosys Techno Solutions',
     'depends': ['website', 'purchase', 'portal', 'contacts', 'stock',
-                'product_new_fields','purchase_product_specs'], 
+                'product_new_fields','purchase_product_specs', 'purchase_requisition'], 
     'data': [
         # 'security/vendor_rfq_security.xml',
         'security/ir.model.access.csv',
