@@ -9,8 +9,8 @@ import { Badge, DataTable, PageHeader, Select, toneFor } from '../components/ui.
 const STATES = ['Delayed', 'Arriving Soon', 'On Schedule', 'Arrived', 'No ETA'];
 
 export default function Shipments() {
-  const { data, remove, notify } = useStore();
-  const { edit, ask, openDetail } = useNav();
+  const { data } = useStore();
+  const { edit, openDetail } = useNav();
   const [stage, setStage] = useState('');
   const [state, setState] = useState('');
   const [carrier, setCarrier] = useState('');
@@ -54,11 +54,7 @@ export default function Shipments() {
 
   return (
     <>
-      <PageHeader title="Shipments" subtitle="Booking, vessel, tracking, customs and arrival status for every PO"
-        actions={<button className="btn primary" onClick={() => {
-          const free = data.pos.filter((p) => !data.shipments.some((s) => s.poId === p.id));
-          if (!free.length) notify('Every PO already has a shipment. Create a new PO first.', 'err'); else edit('shipment');
-        }}>+ New Shipment</button>} />
+      <PageHeader title="Shipments" subtitle="Booking, vessel, tracking, customs and arrival status of every confirmed PO. A shipment record is created automatically when the order is confirmed in Odoo." />
       <DataTable id="shipment-table" title="Shipments" exportName="shipments" columns={columns} rows={rows} onRowClick={(r) => openDetail(r.po.id)}
         searchText={(r) => `${r.shipment.acid} ${r.shipment.notes}`}
         toolbar={<>
@@ -71,7 +67,6 @@ export default function Shipments() {
         rowActions={(r) => (
           <div className="row gap">
             <button className="btn sm" onClick={() => edit('shipment', r.shipment.id)}>Edit</button>
-            <button className="btn sm danger" onClick={() => ask(`Delete the shipment record of ${r.po.poNumber}? The PO itself stays.`, async () => { if (await remove('shipments', r.shipment.id, `shipment ${r.po.poNumber}`)) notify('Shipment deleted'); })}>Delete</button>
           </div>
         )} />
     </>

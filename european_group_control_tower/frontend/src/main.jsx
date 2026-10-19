@@ -4,10 +4,11 @@ import css from './styles.css?inline';
 import App from './App.jsx';
 import ErrorBoundary from './components/ErrorBoundary.jsx';
 
-// Entry point used by the Odoo client action:  const handle = window.EGControlTower.mount(el, { rpc });
+// Entry point used by the Odoo client action:  const handle = window.EGControlTower.mount(el, { rpc, openRecord });
 //   rpc(route, params) -> Promise<result>   (Odoo's JSON-RPC helper; rejects with an RPCError on server errors)
+//   openRecord(resModel, resId)             opens that record's form in Odoo (purchase order, vendor bill, payment, contact)
 // The app renders inside a Shadow DOM so its stylesheet never leaks into (or is changed by) Odoo's Bootstrap CSS.
-export function mount(el, { rpc }) {
+export function mount(el, { rpc, openRecord }) {
   const host = document.createElement('div');
   host.style.cssText = 'display:block;height:100%;';
   el.appendChild(host);
@@ -23,7 +24,7 @@ export function mount(el, { rpc }) {
   root.render(
     <StrictMode>
       <ErrorBoundary>
-        <App rpc={rpc} />
+        <App rpc={rpc} openRecord={openRecord} />
       </ErrorBoundary>
     </StrictMode>,
   );

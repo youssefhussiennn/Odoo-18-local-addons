@@ -13,7 +13,8 @@ class EgctDocument(models.Model):
     _rec_name = 'po_id'
     _order = 'po_id, id'
 
-    po_id = fields.Many2one('egct.po', string='Purchase Order', required=True, ondelete='cascade', index=True)
+    po_id = fields.Many2one('purchase.order', string='Purchase Order', required=True, ondelete='cascade', index=True)
+    company_id = fields.Many2one(related='po_id.company_id', store=True, index=True)
     type = fields.Selection(DOC_TYPES, string='Document Type', required=True, default='Commercial Invoice')
     status = fields.Selection(DOC_STATUSES, required=True, default='Received')
     reference = fields.Char('Reference / Number')

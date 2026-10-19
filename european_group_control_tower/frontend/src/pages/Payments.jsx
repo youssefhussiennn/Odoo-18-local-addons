@@ -4,11 +4,11 @@ import { useNav } from '../lib/nav.jsx';
 import { joinData } from '../lib/calc.js';
 import { PAYMENT_STATUSES, CURRENCIES } from '../lib/constants.js';
 import { fmtDate, fmtNum } from '../lib/format.js';
-import { Badge, DataTable, PageHeader, Select, toneFor } from '../components/ui.jsx';
+import { Badge, DataTable, OdooLink, PageHeader, Select, toneFor } from '../components/ui.jsx';
 
 export default function Payments() {
-  const { data, remove, notify } = useStore();
-  const { edit, ask, openDetail } = useNav();
+  const { data } = useStore();
+  const { openDetail } = useNav();
   const [status, setStatus] = useState('');
   const [cur, setCur] = useState('');
   const all = useMemo(() => joinData(data).filter((r) => r.payment), [data]);
@@ -24,7 +24,7 @@ export default function Payments() {
   const columns = [
     { key: 'po', label: 'PO', get: (r) => r.po.poNumber, render: (r) => <b>{r.po.poNumber}</b> },
     { key: 'supplier', label: 'Supplier', get: (r) => r.supplier?.company || '', render: (r) => <span className="ell">{r.supplier?.company || '-'}</span> },
-    { key: 'invoice', label: 'Invoice', get: (r) => r.payment.invoice },
+    { key: 'invoice', label: 'Vendor bill(s)', get: (r) => r.payment.invoice },
     { key: 'cur', label: 'Cur', get: (r) => r.po.currency },
     { key: 'total', label: 'Total', align: 'right', get: (r) => r.pm.total, render: (r) => fmtNum(r.pm.total, 2) },
     { key: 'paid', label: 'Paid', align: 'right', get: (r) => r.pm.paid, render: (r) => fmtNum(r.pm.paid, 2) },
@@ -37,11 +37,7 @@ export default function Payments() {
 
   return (
     <>
-      <PageHeader title="Payments" subtitle="Invoices, paid amounts and balances. Remaining is always calculated as Total − Paid."
-        actions={<button className="btn primary" onClick={() => {
-          const free = data.pos.filter((p) => !data.payments.some((x) => x.poId === p.id));
-          if (!free.length) notify('Every PO already has a payment record.', 'err'); else edit('payment');
-        }}>+ New Payment</button>} />
+      <PageHeader title="Payments" subtitle="Read from Accounting: vendor bills linked to each PO and the payments reconciled with them. Remaining = order total − paid." />
       <div className="kpis small-kpis">
         {Object.entries(totals).map(([c, t]) => (
           <div className="kpi" key={c}><div className="kpi-label">{c} · filtered</div><div className="kpi-sub">Total {fmtNum(t.total)} · Paid {fmtNum(t.paid)}</div><div className="kpi-value">{fmtNum(t.remaining)}</div><div className="kpi-sub">remaining</div></div>
@@ -54,8 +50,8 @@ export default function Payments() {
         </>}
         rowActions={(r) => (
           <div className="row gap">
-            <button className="btn sm" onClick={() => edit('payment', r.payment.id)}>Edit</button>
-            <button className="btn sm danger" onClick={() => ask(`Delete the payment record of ${r.po.poNumber}?`, async () => { if (await remove('payments', r.payment.id, `payment ${r.po.poNumber}`)) notify('Payment deleted'); })}>Delete</button>
+            <button className="btn sm" onClick={() => openDetail(r.po.id)}>Bills</button>
+            <OdooLink model="purchase.order" id={r.po.id} need="purchase">PO</OdooLink>
           </div>
         )} />
     </>

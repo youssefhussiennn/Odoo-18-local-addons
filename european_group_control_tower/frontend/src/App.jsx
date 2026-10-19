@@ -29,9 +29,9 @@ function Routes() {
 }
 
 // Authentication is handled by Odoo (login + access groups); the app only needs the JSON-RPC function.
-export default function App({ rpc }) {
+export default function App({ rpc, openRecord }) {
   return (
-    <StoreProvider rpc={rpc}>
+    <StoreProvider rpc={rpc} openRecord={openRecord}>
       <NavProvider>
         <Routes />
       </NavProvider>

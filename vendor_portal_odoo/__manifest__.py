@@ -23,6 +23,7 @@
         'views/res_partner_views.xml',
         # 'views/vendor_rfq_views.xml',
         'views/res_config_settings_views.xml',
+        'views/purchase_order_views.xml',
         'views/portal_rfq_templates.xml',
         # 'views/vendor_portal_menus.xml',
         # 'wizard/rfq_done_views.xml',

@@ -40,7 +40,8 @@ export function paymentMetrics(p, now = today()) {
   return { total, paid, remaining, status, overdue, dueSoon, daysOverdue: overdue ? -dueIn : 0, dueIn };
 }
 
-export const poTotal = (po) => (po.lines || []).reduce((s, l) => s + num(l.qty) * num(l.unitPrice), 0);
+// The order total (taxes included) comes from the Odoo purchase order; the line sum is only a fallback.
+export const poTotal = (po) => (po.total !== undefined && po.total !== null ? num(po.total) : (po.lines || []).reduce((s, l) => s + num(l.qty) * num(l.unitPrice), 0));
 export const poQuantity = (po) => (po.lines || []).reduce((s, l) => s + num(l.qty), 0);
 
 // One row per document type for a PO (virtual "Missing" row when nothing is recorded).

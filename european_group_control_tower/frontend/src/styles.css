@@ -119,3 +119,5 @@ input.ro { background: #f1f4ef; font-weight: 700; } input.inline { padding: 4px 
   .scroll { overflow: visible; } .grid th { position: static; } .grid td, .grid th { padding: 4px 6px; white-space: normal; }
   .overlay { position: static; background: none; padding: 0; display: block; } .overlay .modal { box-shadow: none; max-width: none; } .page-head .row { display: none; }
 }
+
+ul.plain { margin: 8px 0; padding-left: 18px; } ul.plain li { margin: 4px 0; }

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Show the vendor's own payment terms (typed in the portal) on the RFQ -->
+    <record id="purchase_order_form_vendor_payment_terms" model="ir.ui.view">
+        <field name="name">purchase.order.form.vendor.payment.terms</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='payment_term_id']" position="after">
+                <field name="vendor_payment_terms"
+                       placeholder="Payment terms entered by the vendor in the portal"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

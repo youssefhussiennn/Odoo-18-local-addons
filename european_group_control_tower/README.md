@@ -1,48 +1,38 @@
 # European Group Control Tower (Odoo 18)
 
-Odoo 18 port of the *European Group | Control Tower* React app (Purchase Orders -> Shipments -> Tracking ->
-Payments -> Documents -> Customs -> Warehouse -> Reports). The UI is the original React 18 app, unchanged in
-look and behaviour, embedded in Odoo as a client action.
+A shipment-tracking **dashboard** on top of Odoo Purchase, Accounting and Contacts. Same React UI as the
+original standalone app, rendered inside Odoo (Shadow DOM, no CSS clashes).
+
+## What comes from where
+| Control Tower | Source in Odoo |
+|---|---|
+| Purchase orders (dates, lines, totals, currency, buyer) | `purchase.order` (confirmed/locked only; RFQs and cancelled orders are hidden) |
+| Suppliers | Contacts (`res.partner`, the order's commercial partner) |
+| Payments (billed, paid, due date, bills, payments) | Vendor bills (`account.move`, posted) and the payments reconciled with them |
+| Shipment tracking + shipping documents | Entered here, stored in `egct.shipment` / `egct.document` |
+
+* **POs can't be created, edited or deleted here.** Create and confirm them in Purchase; a shipment record is created
+  automatically on confirmation (and for existing confirmed orders on install/upgrade).
+* "Open in Odoo" links jump to the PO, bill, payment or contact (shown only if the user can read them).
+* Purchase orders get a **Shipment** smart button, optional *Shipment stage / ETA* list columns and an *At sea* filter.
 
 ## Install
-1. Copy the `european_group_control_tower` folder into an Odoo 18 addons path.
-2. Apps -> Update Apps List -> install **European Group Control Tower**.
-3. Give users the group *Control Tower / User* (or *Manager*) under Settings -> Users.
-   Administrators are Managers automatically.
-4. Open the **Control Tower** app. Managers can load the original Excel data from Settings (Load original Excel data).
+1. Copy `european_group_control_tower` to your addons path, update apps list, install (depends: `purchase`, `account`).
+2. Give users the group **Control Tower / User** (enter tracking data) or **Manager** (also delete shipments, reset data).
+3. Optional: Settings page of the app -> *Import tracking* to load an Excel/CSV of shipment data matched by PO number
+   (unmatched/unconfirmed PO numbers are listed and nothing is created). Empty cells never erase data.
 
-No build step is needed to deploy (including Odoo.sh): the compiled bundle is committed in `static/dist/`.
+## Security
+* All RPC runs as the logged-in user. Purchase/accounting/contact data is read with `sudo()` but limited to the user's
+  allowed companies and a fixed field list; writes only touch `egct.*` models with the user's own rights.
+* Multi-company rules on shipments and documents.
 
-## What changed compared with the Netlify/React version
-| Before | Now |
-| --- | --- |
-| localStorage (per browser) | Odoo models `egct.po`, `egct.po.line`, `egct.shipment`, `egct.payment`, `egct.document`, `egct.supplier`, `egct.activity` (shared, backed up with the DB) |
-| Email OTP gate (Netlify Functions + Resend) | Odoo login + access groups (User / Manager) |
-| Replace / clear all data open to everyone | Managers only |
-| Print = whole page | Print goes through a hidden iframe (tables and PO detail) |
-| Merge logic in the browser | Merge / replace / ACID rules on the server (`models/egct_api.py`) |
+## Notes / limitations
+* Payments: only posted vendor bills count; prepayments not reconciled to a bill and credit notes are not included.
+  A bill covering several POs is split proportionally to each PO's amount.
+* The Suppliers page "order value" adds amounts in different currencies.
+* Upgrading from 18.0.1.0.0 drops the v1 standalone tables (supplier/PO/payment/shipment copies); re-import tracking data.
 
-Unchanged: dashboard, all 10 pages, alerts engine, date and payment maths (still derived in the browser from the
-same dataset), Excel/CSV import with column mapping, XLSX/CSV export, document matrix, tracking inline edit.
-
-Native Odoo list/form views of every model are available under Control Tower -> Data (Managers) for bulk edits.
-
-## Architecture
-* `models/` data models + `egct.api` (dataset serialisation and all write operations, runs with the caller's rights).
-* `controllers/main.py` JSON-RPC routes (`/egct/...`, `auth='user'`, no sudo).
-* `static/src/js/control_tower_action.js` OWL client action: lazy-loads the bundle and mounts it.
-* `frontend/` React source. The app renders in a Shadow DOM, so its CSS and Odoo's Bootstrap never interfere.
-
-## Rebuilding the front end
-```bash
-cd frontend
-npm install
-npm run build      # writes ../static/dist/egct.iife.js
-npm run dev        # Vite dev server (needs an Odoo session for data; use Odoo for real testing)
-```
-`frontend/scripts/build-seed.py` regenerates `src/data/seed.json` from the two Excel files in `frontend/data/`.
-
-## Tests
-```bash
-odoo-bin -d test_db -i european_group_control_tower --test-enable --test-tags /european_group_control_tower --stop-after-init
-```
+## Frontend
+Source in `frontend/` (Vite + React). `npm install && npm run build` writes `static/dist/egct.iife.js`.
+Tests: `odoo-bin -d DB -i european_group_control_tower --test-enable --test-tags /european_group_control_tower`.

@@ -8,7 +8,7 @@ BUNDLE = 'european_group_control_tower/static/dist/egct.iife.js'
 
 
 class ControlTowerController(http.Controller):
-    """Thin JSON-RPC layer; every operation runs as the logged-in user (no sudo) so Odoo ACLs apply."""
+    """Thin JSON-RPC layer; every call runs as the logged-in user (access rights and company rules apply)."""
 
     @property
     def _api(self):
@@ -35,18 +35,14 @@ class ControlTowerController(http.Controller):
     def remove(self, coll, id, label=''):
         return self._api.remove_record(coll, id, label)
 
-    @http.route('/egct/po/save', type='json', auth='user')
-    def po_save(self, po):
-        return self._api.save_po(po)
-
-    @http.route('/egct/po/delete', type='json', auth='user')
-    def po_delete(self, id):
-        return self._api.delete_po(id)
-
-    @http.route('/egct/import', type='json', auth='user')
-    def import_dataset(self, dataset, mode='merge', label=''):
-        return self._api.import_dataset(dataset, mode, label)
+    @http.route('/egct/import_tracking', type='json', auth='user')
+    def import_tracking(self, rows, label=''):
+        return self._api.import_tracking(rows, label)
 
     @http.route('/egct/import_acid', type='json', auth='user')
     def import_acid(self, items):
         return self._api.import_acid(items)
+
+    @http.route('/egct/reset', type='json', auth='user')
+    def reset(self):
+        return self._api.reset_tracking()

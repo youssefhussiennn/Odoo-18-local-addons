@@ -1,35 +1,66 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!--    Register vendor views -->
+    <!-- Register vendor wizard view -->
     <record id="register_vendor_view_form" model="ir.ui.view">
         <field name="name">register.vendor.wizard.view.form</field>
         <field name="model">register.vendor</field>
         <field name="arch" type="xml">
             <form string="Vendor Portal Account">
                 <field name="is_registered" invisible="1"/>
+
                 <div class="text-muted"
-                     invisible="is_registered == False">
-                    An account is already registered for this vendor,
-                    vendor will receive a Password reset instruction.
+                     invisible="is_registered or invitation_url">
+                    A portal user will be created for this vendor.
+                    Choose how the invitation should be delivered.
                 </div>
+
                 <div class="text-muted"
-                     invisible="is_registered == True">
-                    A portal user is created for this vendor,
-                    vendor will receive a Signup Invitation.
+                     invisible="not is_registered or invitation_url">
+                    An account is already registered for this vendor.
+                    Choose how the reset-password invitation should be delivered.
                 </div>
+
+                <!-- Delivery choice (before generating) -->
+                <group invisible="invitation_url">
+                    <field name="delivery_method" widget="radio"/>
+                </group>
+
+                <!-- Link (after generating, "copy link" mode) -->
+                <group invisible="not invitation_url">
+                    <field name="invitation_url"
+                           string="Portal Invitation Link"
+                           widget="CopyClipboardURL"
+                           readonly="1"/>
+                    <div class="text-muted">
+                        Use the copy button to copy the link, then send it to
+                        the vendor by email, WhatsApp, or another channel.
+                    </div>
+                </group>
+
                 <footer>
-                    <button name="action_create_user_portal" type="object"
-                            string="Send Vendor Login/Signup Invitation " class="oe_highlight" data-hotkey="q"
-                            invisible="is_registered == True"/>
-                    <button name="send_password_reset_portal" type="object"
-                            string="Send Reset Password Instruction" class="oe_highlight" data-hotkey="w"
-                            invisible="is_registered == False"/>
-                    <button special="cancel" data-hotkey="z" string="Cancel"/>
+                    <button name="action_create_user_portal"
+                            type="object"
+                            string="Create Account &amp; Invite"
+                            class="oe_highlight"
+                            data-hotkey="q"
+                            invisible="is_registered or invitation_url"/>
+
+                    <button name="send_password_reset_portal"
+                            type="object"
+                            string="Send Reset Password Invitation"
+                            class="oe_highlight"
+                            data-hotkey="w"
+                            invisible="not is_registered or invitation_url"/>
+
+                    <button special="cancel"
+                            data-hotkey="z"
+                            string="Close"/>
                 </footer>
             </form>
         </field>
     </record>
-<!--    Register Vendor Action-->
+
+    <!-- Register vendor action -->
     <record id="register_vendor_action" model="ir.actions.act_window">
         <field name="name">Vendor Portal Account</field>
         <field name="res_model">register.vendor</field>

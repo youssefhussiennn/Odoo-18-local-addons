@@ -20,6 +20,7 @@ export class ControlTowerAction extends Component {
     setup() {
         this.mountRef = useRef("mount");
         this.notification = useService("notification");
+        this.action = useService("action");
         this.state = useState({ loading: true });
         this.handle = null;
         this.destroyed = false;
@@ -36,6 +37,15 @@ export class ControlTowerAction extends Component {
             }
             this.handle = window.EGControlTower.mount(this.mountRef.el, {
                 rpc: (route, params) => rpc(route, params || {}),
+                // "Open in Odoo": purchase order / vendor bill / payment / contact form (breadcrumbs bring you back)
+                openRecord: (resModel, resId) =>
+                    this.action.doAction({
+                        type: "ir.actions.act_window",
+                        res_model: resModel,
+                        res_id: resId,
+                        views: [[false, "form"]],
+                        target: "current",
+                    }),
             });
         } catch (error) {
             this.notification.add(

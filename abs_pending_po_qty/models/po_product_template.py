@@ -36,6 +36,7 @@ class PurchaseOrderProductProduct(models.Model):
                     ('product_id', '=', product.id),
                     ('order_id.state', 'not in', ('cancel', 'sent', 'to approve','purchase')),
                     ('order_id.x_studio_type', '=', 'Global'),
+                    ('order_id.x_studio_target_purchase_agreement', '=', False),
                 ])
                 if purchase_order_line:
                     for pol in purchase_order_line:
@@ -55,6 +56,7 @@ class PurchaseOrderProductProduct(models.Model):
                 ('product_id', '=', self.id),
                 ('order_id.state', 'not in', ('cancel', 'sent', 'to approve','purchase')),
                 ('order_id.x_studio_type', '=', 'Global'),
+                ('order_id.x_studio_target_purchase_agreement', '=', False),
             ])
             for line_id in po_line:
                 product_ids.append(line_id.id)

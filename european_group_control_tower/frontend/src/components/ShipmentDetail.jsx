@@ -4,7 +4,7 @@ import { useNav } from '../lib/nav.jsx';
 import { joinData, poDocuments, poTotal } from '../lib/calc.js';
 import { STAGES } from '../lib/constants.js';
 import { fmtDate, fmtNum } from '../lib/format.js';
-import { Badge, Modal, toneFor } from './ui.jsx';
+import { Badge, Modal, OdooLink, toneFor } from './ui.jsx';
 import { printHtml } from '../lib/print.js';
 
 const TIMELINE = ['PO Created', 'Payment', 'Booking', 'Departed', 'In Transit', 'Arrival', 'Customs', 'Clearance', 'Warehouse', 'Completed'];
@@ -48,15 +48,14 @@ export default function ShipmentDetail() {
       footer={<>
         <button className="btn" onClick={(e) => printHtml(`<div class="overlay"><div class="modal wide">${e.currentTarget.closest('.modal').innerHTML}</div></div>`, `PO ${po.poNumber}`)}>Print</button>
         <div className="spacer" />
-        <button className="btn" onClick={() => edit('po', po.id)}>Edit PO</button>
-        {p ? <button className="btn" onClick={() => edit('payment', p.id)}>Edit payment</button> : <button className="btn" onClick={() => edit('payment', null, { poId: po.id })}>Add payment</button>}
-        {s ? <button className="btn" onClick={() => edit('shipment', s.id)}>Edit shipment</button> : <button className="btn" onClick={() => edit('shipment', null, { poId: po.id })}>Add shipment</button>}
+        <OdooLink model="purchase.order" id={po.id} need="purchase">Open PO in Odoo</OdooLink>
+        {s && <button className="btn" onClick={() => edit('shipment', s.id)}>Edit shipment</button>}
         {s && sm.idx < STAGES.length - 1 && (
           <button className="btn primary" onClick={async () => { const ok = await upsert('shipments', { ...s, stage: next, ...(next === 'Arrived Port' && !s.actualArrival ? { actualArrival: new Date().toISOString().slice(0, 10) } : {}), ...(next === 'Customs Cleared' ? { customs: 'Cleared' } : {}) }, 'shipment'); if (ok) notify(`Moved to ${next}`); }}>Advance to {next}</button>
         )}
       </>}>
       <div className="detail-head">
-        <div><div className="muted small">Supplier</div><b>{supplier?.company || '-'}</b></div>
+        <div><div className="muted small">Supplier</div><b>{supplier?.company || '-'}</b>{supplier && <> <OdooLink model="res.partner" id={supplier.id} need="partner">Contact</OdooLink></>}</div>
         {s && <Badge tone={toneFor.stage[s.stage]}>{s.stage}</Badge>}
         {s && <Badge tone={toneFor.state[sm.state]}>{sm.state}</Badge>}
         {pm && <Badge tone={toneFor.pay[pm.overdue ? 'Overdue' : pm.status]}>{pm.overdue ? 'Payment overdue' : `Payment ${pm.status}`}</Badge>}
@@ -99,14 +98,32 @@ export default function ShipmentDetail() {
         </>
       )}
 
-      <h4 className="sec">Payment</h4>
+      <h4 className="sec">Payment <span className="muted small">(from Accounting)</span></h4>
       {p ? (
-        <div className="info-grid">
-          <Info label="Invoice">{p.invoice}</Info><Info label="Total">{po.currency} {fmtNum(pm.total, 2)}</Info><Info label="Paid">{po.currency} {fmtNum(pm.paid, 2)}</Info>
-          <Info label="Remaining"><b>{po.currency} {fmtNum(pm.remaining, 2)}</b></Info><Info label="Due date">{fmtDate(p.dueDate)}</Info><Info label="Paid date">{fmtDate(p.paidDate)}</Info>
-          <Info label="Method">{p.method}</Info>
-        </div>
-      ) : <p className="muted">No payment record.</p>}
+        <>
+          <div className="info-grid">
+            <Info label="Order total">{po.currency} {fmtNum(pm.total, 2)}</Info><Info label="Paid">{po.currency} {fmtNum(pm.paid, 2)}</Info>
+            <Info label="Remaining"><b>{po.currency} {fmtNum(pm.remaining, 2)}</b></Info><Info label="Invoice">{p.invoice}</Info>
+            <Info label="Next due date">{fmtDate(p.dueDate)}</Info><Info label="Fully paid on">{fmtDate(p.paidDate)}</Info>
+            <Info label="Last method">{p.method}</Info>
+          </div>
+          {p.bills.length ? (
+            <div className="scroll top-gap"><table className="grid compact"><thead><tr><th>Vendor bill</th><th>Vendor ref.</th><th>Date</th><th>Due</th><th className="right">Amount</th><th className="right">Unpaid</th><th className="noprint" /></tr></thead>
+              <tbody>{p.bills.map((b) => (
+                <tr key={b.id}><td className="mono">{b.name || '-'}{b.type === 'in_refund' ? ' (credit note)' : ''}</td><td>{b.ref || '-'}</td><td>{fmtDate(b.date)}</td><td>{fmtDate(b.dueDate)}</td>
+                  <td className="right">{po.currency} {fmtNum(b.total, 2)}</td><td className="right">{po.currency} {fmtNum(b.residual, 2)}</td>
+                  <td className="noprint right"><OdooLink model="account.move" id={b.id} need="account">Bill</OdooLink></td></tr>
+              ))}</tbody></table></div>
+          ) : <p className="muted top-gap">No posted vendor bill is linked to this order yet, so nothing counts as paid.</p>}
+          {p.payments.length > 0 && (
+            <div className="scroll top-gap"><table className="grid compact"><thead><tr><th>Payment</th><th>Date</th><th>Method</th><th className="right">Amount</th><th className="noprint" /></tr></thead>
+              <tbody>{p.payments.map((x) => (
+                <tr key={x.id}><td className="mono">{x.name || '-'}</td><td>{fmtDate(x.date)}</td><td>{x.method || '-'}</td><td className="right">{x.currency} {fmtNum(x.amount, 2)}</td>
+                  <td className="noprint right"><OdooLink model="account.payment" id={x.id} need="account">Payment</OdooLink></td></tr>
+              ))}</tbody></table></div>
+          )}
+        </>
+      ) : <p className="muted">No payment information.</p>}
 
       <h4 className="sec">Products ({po.lines.length}) · {po.currency} {fmtNum(poTotal(po), 2)}</h4>
       <div className="scroll"><table className="grid compact"><thead><tr><th>Product</th><th className="right">Qty</th><th>Unit</th><th className="right">Unit price</th><th className="right">Amount</th></tr></thead>

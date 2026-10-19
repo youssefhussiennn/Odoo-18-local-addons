@@ -4,18 +4,16 @@ import { useNav } from '../lib/nav.jsx';
 import { joinData, poTotal, poQuantity, hasAcid } from '../lib/calc.js';
 import { STAGES, PAYMENT_STATUSES, CURRENCIES } from '../lib/constants.js';
 import { fmtDate, fmtNum } from '../lib/format.js';
-import { Badge, DataTable, PageHeader, Select, toneFor } from '../components/ui.jsx';
-import ImportModal from '../components/ImportModal.jsx';
+import { Badge, DataTable, OdooLink, PageHeader, Select, toneFor } from '../components/ui.jsx';
 
 export default function POs() {
-  const { data, deletePO, notify } = useStore();
-  const { edit, ask, openDetail } = useNav();
+  const { data } = useStore();
+  const { openDetail } = useNav();
   const [stage, setStage] = useState('');
   const [supplier, setSupplier] = useState('');
   const [pay, setPay] = useState('');
   const [cur, setCur] = useState('');
   const [rep, setRep] = useState('');
-  const [importing, setImporting] = useState(false);
 
   const all = useMemo(() => joinData(data), [data]);
   const reps = useMemo(() => [...new Set(data.pos.map((p) => p.rep).filter(Boolean))], [data.pos]);
@@ -40,8 +38,7 @@ export default function POs() {
 
   return (
     <>
-      <PageHeader title="Purchase Orders" subtitle="Create, review and track every PO"
-        actions={<><button className="btn" onClick={() => setImporting(true)}>Import Excel</button><button className="btn primary" onClick={() => edit('po')}>+ New PO</button></>} />
+      <PageHeader title="Purchase Orders" subtitle="Confirmed purchase orders from Odoo Purchase (read-only here: create and edit them in Purchase)" />
       <DataTable id="po-table" title="Purchase Orders" exportName="purchase-orders" columns={columns} rows={rows} onRowClick={(r) => openDetail(r.po.id)}
         toolbar={<>
           <Select value={stage} onChange={setStage} options={STAGES} all="All stages" />
@@ -53,11 +50,9 @@ export default function POs() {
         rowActions={(r) => (
           <div className="row gap">
             <button className="btn sm" onClick={() => openDetail(r.po.id)}>View</button>
-            <button className="btn sm" onClick={() => edit('po', r.po.id)}>Edit</button>
-            <button className="btn sm danger" onClick={() => ask(`Delete PO ${r.po.poNumber}? Its shipment, payment and documents will also be deleted.`, async () => { if (await deletePO(r.po.id)) notify('PO deleted'); })}>Delete</button>
+            <OdooLink model="purchase.order" id={r.po.id} need="purchase">PO</OdooLink>
           </div>
         )} />
-      {importing && <ImportModal onClose={() => setImporting(false)} />}
     </>
   );
 }

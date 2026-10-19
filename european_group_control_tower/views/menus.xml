@@ -13,12 +13,10 @@
     <menuitem id="menu_egct_app" name="Control Tower" parent="menu_egct_root" sequence="1"
               action="action_egct_app" groups="group_egct_user"/>
 
-    <!-- Native Odoo views on the same data, for admins / bulk edits / debugging -->
+    <!-- Native Odoo views on the tracking data, for admins / bulk edits. Purchase orders, bills, payments and
+         suppliers are managed in Purchase, Accounting and Contacts. -->
     <menuitem id="menu_egct_data" name="Data" parent="menu_egct_root" sequence="50" groups="group_egct_manager"/>
-    <menuitem id="menu_egct_data_po" name="Purchase Orders" parent="menu_egct_data" sequence="1" action="egct_po_action"/>
-    <menuitem id="menu_egct_data_shipment" name="Shipments" parent="menu_egct_data" sequence="2" action="egct_shipment_action"/>
-    <menuitem id="menu_egct_data_payment" name="Payments" parent="menu_egct_data" sequence="3" action="egct_payment_action"/>
-    <menuitem id="menu_egct_data_document" name="Documents" parent="menu_egct_data" sequence="4" action="egct_document_action"/>
-    <menuitem id="menu_egct_data_supplier" name="Suppliers" parent="menu_egct_data" sequence="5" action="egct_supplier_action"/>
-    <menuitem id="menu_egct_data_activity" name="Activity Log" parent="menu_egct_data" sequence="6" action="egct_activity_action"/>
+    <menuitem id="menu_egct_data_shipment" name="Shipments" parent="menu_egct_data" sequence="1" action="egct_shipment_action"/>
+    <menuitem id="menu_egct_data_document" name="Documents" parent="menu_egct_data" sequence="2" action="egct_document_action"/>
+    <menuitem id="menu_egct_data_activity" name="Activity Log" parent="menu_egct_data" sequence="3" action="egct_activity_action"/>
 </odoo>

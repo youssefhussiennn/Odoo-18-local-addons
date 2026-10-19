@@ -11,3 +11,4 @@ class ResPartner(models.Model):
     is_registered = fields.Boolean("Is Registered Vendor", default=False,
                                    help="To denote the is the partner is "
                                         "registered as vendor")
+    

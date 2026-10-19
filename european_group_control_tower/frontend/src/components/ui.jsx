@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { exportCSV, exportWorkbook } from '../lib/exporter.js';
 import { printHtml } from '../lib/print.js';
+import { useStore } from '../lib/store.jsx';
 
 export const toneFor = {
   stage: { 'PO Issued': 'grey', Booked: 'blue', 'At Sea': 'purple', 'Arrived Port': 'amber', 'Customs Cleared': 'teal', 'In Inventory': 'green' },
@@ -10,6 +11,18 @@ export const toneFor = {
   sev: { high: 'red', medium: 'amber', low: 'blue' },
   customs: { Cleared: 'green', 'In Progress': 'amber', Held: 'red', 'Not Started': 'grey' },
 };
+
+// "Open in Odoo" button for a record that lives in Purchase / Accounting / Contacts. Hidden when the host did not give
+// us a way to navigate, or when the user has no access to that app. need: 'purchase' | 'account' | 'partner'.
+export function OdooLink({ model, id, need, children, className = 'btn sm' }) {
+  const { openRecord, user } = useStore();
+  if (!openRecord || !id || !user.access?.[need]) return null;
+  return (
+    <button type="button" className={className} onClick={(e) => { e.stopPropagation(); openRecord(model, Number(id)); }}>
+      {children} ↗
+    </button>
+  );
+}
 
 export const Badge = ({ tone = 'grey', children }) => <span className={`badge ${tone}`}>{children}</span>;
 

@@ -14,6 +14,10 @@ export const DOC_STATUSES = ['Missing', 'Pending', 'Received', 'Expired'];
 // Documents that must exist once a shipment has sailed (ACID is checked for every open PO).
 export const REQUIRED_DOCS = ['Commercial Invoice', 'Packing List', 'Bill of Lading', 'Certificate of Origin', 'ACID'];
 
+// Purchase order, supplier, product and payment data come from Odoo (Purchase / Contacts / Accounting): the Excel import
+// only carries tracking data, matched to existing confirmed purchase orders by PO number.
+export const TRACKING_FIELD_KEYS = ['poNumber', 'status', 'bl', 'booking', 'container', 'tracking', 'trackingUrl', 'carrier', 'vessel', 'voyage', 'etd', 'eta', 'actualArrival', 'location', 'destination', 'registration', 'customs', 'acid', 'notes'];
+
 export const ARRIVING_SOON_DAYS = 7;
 export const PAYMENT_SOON_DAYS = 7;
 

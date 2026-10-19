@@ -57,9 +57,8 @@ export default function Dashboard() {
       <PageHeader title="Control Tower" subtitle="Purchase Orders → Shipments → Tracking → Payments → Documents → Customs → Warehouse → Reports" />
       {!d.count && (
         <Card title="No data yet">
-          <p className="muted">There are no purchase orders in Odoo yet. Create one, import an Excel file, or (managers) load the original Excel data from Settings.</p>
+          <p className="muted">There are no confirmed purchase orders in Odoo Purchase yet. Confirm a purchase order there and it appears here automatically, with its supplier, payments and a shipment record to fill in.</p>
           <div className="row gap wrap top-gap">
-            <button className="btn primary" onClick={() => go('pos')}>Go to Purchase Orders</button>
             <button className="btn" onClick={() => go('settings')}>Open Settings & Data</button>
           </div>
         </Card>
@@ -147,7 +146,7 @@ export default function Dashboard() {
           {!(data.activity || []).length && <Empty>No activity yet.</Empty>}
         </Card>
       </div>
-      <p className="muted small">Order value sums face amounts of USD and EUR orders as recorded in the source sheet.</p>
+      <p className="muted small">Order value sums the order totals (taxes included) of each currency as recorded in Odoo Purchase; paid amounts come from Accounting.</p>
     </>
   );
 }
