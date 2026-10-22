@@ -4,6 +4,7 @@ from urllib.parse import urljoin
 from odoo.exceptions import UserError
 import xlwt
 import base64
+import io
 from datetime import datetime
 import platform
 
@@ -11,24 +12,31 @@ import platform
 class PurchaseOrder(models.Model):
     _inherit = 'purchase.order'
 
+    def _check_unique_vendor_per_agreement(self, partner_id, requisition_id, exclude_ids=()):
+        if partner_id and requisition_id:
+            domain = [('requisition_id', '=', requisition_id), ('partner_id', '=', partner_id)]
+            if exclude_ids:
+                domain.append(('id', 'not in', list(exclude_ids)))
+            if self.env['purchase.order'].search_count(domain):
+                raise UserError(_('RFQ is available for this purchase agreement for the same vendor'))
+
     @api.model_create_multi
     def create(self, vals_list):
         for vals in vals_list:
-            if vals.get('requisition_id'):
-                purchase_ids = self.env['purchase.order'].search([('requisition_id', '=', vals.get('requisition_id'))])
-                for po_id in purchase_ids:
-                    if vals.get('partner_id') == po_id.partner_id.id:
-                        raise UserError(_('RFQ is available for this purchase agreement for the same vendor'))
-        return super(PurchaseOrder, self).create(vals_list)
+            self._check_unique_vendor_per_agreement(vals.get('partner_id'), vals.get('requisition_id'))
+        return super().create(vals_list)
 
     def write(self, vals):
-        if self.requisition_id:
-            if vals.get('partner_id') or vals.get('requisition_id'):
-                purchase_ids = self.env['purchase.order'].search([('requisition_id', '=', vals.get('requisition_id'))])
-                for po_id in purchase_ids:
-                    if vals.get('partner_id') == po_id.partner_id.id:
-                        raise UserError(_('RFQ is available for this purchase agreement for the same vendor'))
-            return super(PurchaseOrder, self).write(vals)
+        # Only validate when the vendor or the agreement actually changes, and always
+        # fall through to super() so every other change is saved.
+        if 'partner_id' in vals or 'requisition_id' in vals:
+            for order in self:
+                self._check_unique_vendor_per_agreement(
+                    vals.get('partner_id', order.partner_id.id),
+                    vals.get('requisition_id', order.requisition_id.id),
+                    exclude_ids=order.ids,
+                )
+        return super().write(vals)
 
 
 class PurchaseRequisition(models.Model):
@@ -66,138 +74,108 @@ class PurchaseRequisition(models.Model):
         }
 
     def print_xl(self):
+        """Excel purchase comparison: one row per agreement line, product specs
+        (same fields the vendor portal shows) and one price column per RFQ/vendor."""
+        self.ensure_one()
         purchase_orders = self.env['purchase.order'].search([('requisition_id', '=', self.id)])
-        for rec in purchase_orders:
-            for line in rec.order_line:
-                price_subtotal = line.price_subtotal
-                
 
-            style2 = xlwt.easyxf('font: name Times New Roman bold on;align: horiz center;', num_format_str='#,##0')
-            style0 = xlwt.easyxf('font: name Times New Roman bold on;align: horiz center, wrap on;', num_format_str='#,##0.00')
-            style3 = xlwt.easyxf('font: name Times New Roman bold on; align: horiz center, wrap on, rotation 90;', num_format_str='#,##0.00')
-            style1 = xlwt.easyxf('font: name Times New Roman, bold on, height 250; ''pattern: pattern solid, fore_colour light_green; ''align: horiz center, wrap on;', num_format_str='#,##0.00')
+        style0 = xlwt.easyxf('font: name Times New Roman bold on;align: horiz center, wrap on;', num_format_str='#,##0.00')
+        style3 = xlwt.easyxf('font: name Times New Roman bold on; align: horiz center, wrap on, rotation 90;', num_format_str='#,##0.00')
+        style1 = xlwt.easyxf('font: name Times New Roman, bold on, height 250; pattern: pattern solid, fore_colour light_green; '
+                             'align: horiz center, wrap on;', num_format_str='#,##0.00')
 
-            workbook = xlwt.Workbook()
-            sheet = workbook.add_sheet(self.name)
-            sheet.write_merge(2, 2, 0, 4, 'PURCHASE  COMPARISON', style1) 
-            sheet.write(3, 1, 'PRC No', style0)  
-            sheet.write(3, 2, self.name, style0)  
-            sheet.write(4, 1, 'Date', style0)  
-            sheet.write(4, 2, self.date_start.strftime('%m-%d-%Y'), style0)
+        # (header, getter(line) -> value). Product spec columns use the fields the
+        # vendor portal displays: preq_* on the requisition line, product_weight.
+        p_uom_labels = dict(self.env['purchase.requisition.line']._fields['preq_p_uom']
+                            ._description_selection(self.env))
+        columns = [
+            ('Internal Reference', lambda l: l.product_id.default_code or ''),
+            ('Product', lambda l: l.product_id.name or ''),             # merged over 3 cells
+            ('Package', lambda l: ', '.join(l.product_id.product_template_variant_value_ids.mapped('name'))),
+            ('Sub-category', lambda l: l.preq_sub_category_id.display_name or ''),
+            ('Composition', lambda l: l.preq_composition or ''),
+            ('Color', lambda l: l.preq_color or ''),
+            ('Formulation', lambda l: l.preq_formulation or ''),
+            ('Suggested Additions', lambda l: l.preq_suggested_additions or ''),
+            ('P_UOM', lambda l: p_uom_labels.get(l.preq_p_uom, '') if l.preq_p_uom else ''),
+            ('Unit Weight (kg)', lambda l: l.product_weight),
+            ('QTY', lambda l: l.purchase_qty),
+            ('Unit', lambda l: l.purchase_unit or ''),
+            ('Qty On Hand', lambda l: l.qty_on_hand_punit),
+            ('Ordered Qty', lambda l: l.product_id.purchase_order_qty),
+            ('Available Qty', lambda l: l.product_id.purchase_order_qty + l.qty_on_hand_punit),
+            ('Last Purchase Price', lambda l: l.last_purchase_price_punit),
+        ]
+        header_row, first_data_row = 8, 9
+        workbook = xlwt.Workbook()
+        sheet = workbook.add_sheet(self.name)
 
-            sheet.write(8, 0, 'Internal Reference', style1) 
-            sheet.write_merge(8, 8, 1, 3, 'Product', style1) 
-            sheet.write(8, 4, 'Package', style1)  
-            sheet.write(8, 5, 'QTY', style1)  
-            sheet.write(8, 6, 'Unit', style1)  
-            sheet.write(8, 7, 'Description', style1)  
-            sheet.write(8, 8, 'Qty On Hand', style1)  
-            sheet.write(8, 9, 'Forcasted Qty', style1)  
-            sheet.write(8, 10, 'Average', style1)   
-            sheet.write(8, 11, 'Available Qty', style1)  
-            sheet.write(8, 12, 'Last Purchase Price', style1)  
+        # Column positions: "Product" spans 3 columns (1-3), so everything after shifts by 2.
+        col_of = {}
+        col = 0
+        for idx, (header, _getter) in enumerate(columns):
+            col_of[idx] = col
+            col += 3 if header == 'Product' else 1
+        average_col = col
+        vendor_col0 = col + 1
 
-            # Add partner's name and payment term
-            partner_names = [rec.partner_id.name for rec in purchase_orders]
-            payment_terms = [rec.payment_term_id for rec in purchase_orders]
-            # Write partner names
-            for i, partner_name in enumerate(partner_names):
-                sheet.write(7, 13 + i, partner_name, style3) 
+        sheet.write_merge(2, 2, 0, 4, 'PURCHASE  COMPARISON', style1)
+        sheet.write(3, 1, 'PRC No', style0)
+        sheet.write(3, 2, self.name, style0)
+        sheet.write(4, 1, 'Date', style0)
+        sheet.write(4, 2, self.date_start.strftime('%m-%d-%Y') if self.date_start else '', style0)
 
-        
+        # Header
+        for idx, (header, _getter) in enumerate(columns):
+            c = col_of[idx]
+            if header == 'Product':
+                sheet.write_merge(header_row, header_row, c, c + 2, header, style1)
+            else:
+                sheet.write(header_row, c, header, style1)
+        sheet.write(header_row, average_col, 'Average', style1)
 
-            # Write product prices for each partner
-            for j, line in enumerate(self.line_ids):
-                price_unit = line.price_unit
-                purchase_qty = line.purchase_qty_punit
-                composition = line.composition
-                purchase_unit = line.purchase_unit
-                qty_on_hand = line.qty_on_hand_punit
-                product_id = line.product_id  
-                last_purchase_price  = line.last_purchase_price_punit 
-                forcasted  = line.forcasted 
-                available  = line.forcasted + line.qty_on_hand_punit
-                internal_reference = line.product_id.default_code
-                form = line.form
+        # Vendor columns: partner name (rotated) above, payment term in header row
+        for i, order in enumerate(purchase_orders):
+            sheet.write(header_row - 1, vendor_col0 + i, order.partner_id.name or '', style3)
+            sheet.write(header_row, vendor_col0 + i, order.vendor_payment_terms or '', style0)
 
-                # Fetch the product variant details
-                if product_id:
-                    product_record = self.env['product.product'].browse(product_id.id)
-                    variant_name = product_record.product_template_variant_value_ids.mapped('name')
+        # Body
+        for j, line in enumerate(self.line_ids):
+            row = first_data_row + j
+            for idx, (header, getter) in enumerate(columns):
+                c = col_of[idx]
+                value = getter(line)
+                if header == 'Product':
+                    sheet.write_merge(row, row, c, c + 2, value, style0)
                 else:
-                    variant_name = ""
+                    sheet.write(row, c, value, style0)
 
-                row_index = 9 + j  
-                sheet.write(row_index, 0, internal_reference, style0)  
-                sheet.write_merge(row_index, row_index, 1, 3, product_id.name, style0)  
-                sheet.write(row_index, 4, ', '.join(variant_name), style0)  
-                sheet.write(row_index, 5, purchase_qty, style0)  
-                sheet.write(row_index, 6, purchase_unit, style0) 
-                sheet.write(row_index, 7, composition, style0)  
-                sheet.write(row_index, 8, qty_on_hand, style0)  
-                sheet.write(row_index, 9, forcasted, style0)  
-                sheet.write(row_index, 11, form, style0)  
-                sheet.write(row_index, 12, last_purchase_price, style0)  
+            prices = []
+            for i, order in enumerate(purchase_orders):
+                match = order.order_line.filtered(lambda ol: ol.product_id.id == line.product_id.id)
+                price = match[0].x_price_unit if match else 0.0   # vendor "Price / Unit"
+                if price and price > 0:
+                    prices.append(price)
+                    sheet.write(row, vendor_col0 + i, price, style0)
+                else:
+                    sheet.write(row, vendor_col0 + i, '', style0)
+            if prices:
+                sheet.write(row, average_col, sum(prices) / len(prices), style0)
 
-
-                # Collect prices for calculating the average
-                prices = []
-                for i, order in enumerate(purchase_orders):
-                    # Filter order lines to match the current product
-                    matching_order_lines = order.order_line.filtered(lambda ol: ol.product_id.id == product_id.id)
-
-                    if matching_order_lines:
-                        partner_price = matching_order_lines[0].price_punit  # Get the first match
-                        try:
-                            price = float(partner_price)
-                            if price > 0:
-                                prices.append(price)
-                                sheet.write(row_index, 13 + i, partner_price, style0)
-                            else:
-                                # Write an empty cell if the price is 0.0
-                                sheet.write(row_index, 13 + i, '', style0)
-                        except ValueError:
-                            # Handle the case where partner_price cannot be converted to float
-                            pass
-
-                # Calculate and write the average price
-                valid_prices = [price for price in prices if price > 0]
-                if valid_prices:
-                    average_price = sum(valid_prices) / len(valid_prices)
-                    sheet.write(row_index, 10, average_price, style0)
-
-            #write payment terms
-            payment_terms = [rec.payment_term_id for rec in purchase_orders]
-            # payment_terms_start_row = row_index + 2 
-            for i, payment_term in enumerate(payment_terms):
-                sheet.write(8, 13 + i, payment_term.name if payment_term else "", style0)
-
-        ams_time = datetime.now()
-        date = ams_time.strftime('%m-%d-%Y %H.%M.%S')
-
-        if platform.system() == 'Linux':
-            filename = ('/tmp/Purchase Comparison Chart-' + str(datetime.today().date()) + '.xls')
-        else:
-            filename = ('Purchase Comparison Chart-' + str(datetime.today().date()) + '.xls')
-
-        workbook.save(filename)
-        fp = open(filename, "rb")
-        file_data = fp.read()
-        out = base64.b64encode(file_data)
-        attach_id = self.env['report.wizard'].create({'attachment': out,
-                                                    'attach_name': 'Purchase Comparison Chart.xls'})
-        fp.close()
-
+        buf = io.BytesIO()
+        workbook.save(buf)
+        attach_id = self.env['report.wizard'].create({
+            'attachment': base64.b64encode(buf.getvalue()),
+            'attach_name': 'Purchase Comparison Chart.xls',
+        })
         return {
             'type': 'ir.actions.act_window',
-            'name': ('Report'),
+            'name': _('Report'),
             'res_model': 'report.wizard',
             'res_id': attach_id.id,
-            'view_type': 'form',
             'view_mode': 'form',
             'target': 'new',
         }
-
 
 
 class PaymentWizard(models.TransientModel):

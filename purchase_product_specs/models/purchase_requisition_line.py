@@ -83,7 +83,7 @@ class PurchaseRequisitionLine(models.Model):
         compute='_compute_order_quantity_ton', 
         store=True,
         digits=(16, 3), # Precise to 3 decimals
-        help="Calculation: (Product Qty * Product Weight) / 1000"
+        help="Calculation: Product Qty  / 1000"
     )
 
     @api.depends('product_qty', 'product_weight')
@@ -91,7 +91,7 @@ class PurchaseRequisitionLine(models.Model):
         for record in self:
             if record.product_qty and record.product_weight:
                 # Math: Qty * Weight in KG / 1000 = Tons
-                record.order_quantity = (record.product_qty * record.product_weight) / 1000.0
+                record.order_quantity = record.product_qty  / 1000.0
             else:
                 record.order_quantity = 0.0
 

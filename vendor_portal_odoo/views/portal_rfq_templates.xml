@@ -168,7 +168,7 @@
                 </span>
                 <a t-attf-href="/my/vendor_rfq/#{order.id}/print"
                    target="_blank"
-                   class="btn btn-outline-secondary btn-sm">
+                   class="btn btn-outline-primary btn-sm">
                     <i class="fa fa-print me-1"/> Print
                 </a>
             </div>
@@ -213,14 +213,14 @@
 
                     <thead class="table-light">
                         <tr>
-                            <th>Product</th>
+                            <th>Variant</th>
                             <th>Composition</th>
                             <th>Color</th>
                             <th>Formulation</th>
                             <th>Weight</th>
                             <th>Suggested Additions</th>
-                            <th class="text-end">Quantity (Ton)</th>
-                            <th style="min-width: 140px;">Price (Ton)</th>
+                            <th class="text-end">Quantity (KG)</th>
+                            <th style="min-width: 140px;">Price (KG)</th>
                             <!-- <th style="min-width: 130px;">Discount (%)</th> -->
                         </tr>
                     </thead>
@@ -229,7 +229,7 @@
                         <t t-foreach="order_lines" t-as="line">
                             <tr>
                                 <td>
-                                    <span t-esc="line.product_id.display_name"/>
+                                    <span t-esc="line.product_id.product_template_variant_value_ids.name"/>
                                 </td>
 
                                 <td>

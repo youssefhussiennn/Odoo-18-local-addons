@@ -5,13 +5,14 @@
     'name': 'Purchase Comparison Chart',
     'version': '18.0',
     'category': 'Purchase',
-    'author': 'PPTS [India] Pvt.Ltd.',
+    'author': 'Youssef Hussien',
     'description': """
     Purchase Comparison Chart
     """,
     'license': 'LGPL-3',
     'summary': 'Purchase Comparison Chart',
-    'depends': ['purchase', 'purchase_requisition', 'purchase_last_price_info'],
+    'depends': ['purchase', 'purchase_requisition', 'purchase_last_price_info',
+                'product_new_fields', 'purchase_product_specs',"abs_pending_po_qty","vendor_portal_odoo"],
     'website': 'https://www.pptssolutions.com',
     'data': [
         # 'security/base_groups.xml',
