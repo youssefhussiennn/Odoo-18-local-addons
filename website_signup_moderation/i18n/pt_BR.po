@@ -1,0 +1,438 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* website_signup_moderation
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-13 05:25+0000\n"
+"PO-Revision-Date: 2026-10-13 05:25+0000\n"
+"Last-Translator: Awins <odoo.expert.111@gmail.com>\n"
+"Language-Team: \n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : ((n != 0 && n % 1000000 == 0) ? 1 : 2);\n"
+
+#. module: website_signup_moderation
+#. odoo-python
+#: code:addons/website_signup_moderation/models/res_users.py:0
+msgid ""
+"%(name)s (%(email)s) signed up on %(website)s. Approve or reject the account"
+" in Website > Signup Requests."
+msgstr ""
+"%(name)s (%(email)s) se cadastrou em %(website)s. Aprove ou recuse a conta "
+"em Site > Solicitações de cadastro."
+
+#. module: website_signup_moderation
+#: model:mail.template,body_html:website_signup_moderation.mail_template_signup_rejected
+msgid ""
+"<div style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"    <p style=\"margin: 0px 0px 12px 0px;\">Hello <t t-out=\"object.name or ''\">Marc Demo</t>,</p>\n"
+"    <p style=\"margin: 0px 0px 12px 0px;\">Thank you for signing up at <t t-out=\"object.company_id.name or ''\">YourCompany</t>. We have reviewed your request and can't open an account for you.</p>\n"
+"    <p style=\"margin: 0px 0px 12px 0px;\" t-if=\"object.signup_reject_reason\">Reason: <t t-out=\"object.signup_reject_reason or ''\">We only open accounts for registered resellers.</t></p>\n"
+"    <p style=\"margin: 0px;\">If you think this is a mistake, simply reply to this email.<br/><t t-out=\"object.company_id.name or ''\">YourCompany</t></p>\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"    <p style=\"margin: 0px 0px 12px 0px;\">Olá <t t-out=\"object.name or ''\">Marc Demo</t>,</p>\n"
+"    <p style=\"margin: 0px 0px 12px 0px;\">Obrigado por se cadastrar em <t t-out=\"object.company_id.name or ''\">YourCompany</t>. Analisamos sua solicitação e não podemos abrir uma conta para você.</p>\n"
+"    <p style=\"margin: 0px 0px 12px 0px;\" t-if=\"object.signup_reject_reason\">Motivo: <t t-out=\"object.signup_reject_reason or ''\">We only open accounts for registered resellers.</t></p>\n"
+"    <p style=\"margin: 0px;\">Se achar que houve um engano, basta responder a este e-mail.<br/><t t-out=\"object.company_id.name or ''\">YourCompany</t></p>\n"
+"</div>\n"
+"        "
+
+#. module: website_signup_moderation
+#: model:mail.template,body_html:website_signup_moderation.mail_template_signup_approved
+msgid ""
+"<div style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"    <p style=\"margin: 0px 0px 12px 0px;\">Hello <t t-out=\"object.name or ''\">Marc Demo</t>,</p>\n"
+"    <p style=\"margin: 0px 0px 12px 0px;\">Your account at <t t-out=\"object.company_id.name or ''\">YourCompany</t> has been approved. You can now sign in with <strong t-out=\"object.login or ''\">marc.demo@example.com</strong> and the password you chose when you signed up.</p>\n"
+"    <p style=\"margin: 16px 0px 16px 0px;\">\n"
+"        <a t-attf-href=\"{{ object.get_base_url() }}/web/login\" style=\"background-color: #875A7B; padding: 8px 16px; text-decoration: none; color: #fff; border-radius: 5px; font-size: 13px;\">Sign in</a>\n"
+"    </p>\n"
+"    <p style=\"margin: 0px;\">Welcome aboard,<br/><t t-out=\"object.company_id.name or ''\">YourCompany</t></p>\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"    <p style=\"margin: 0px 0px 12px 0px;\">Olá <t t-out=\"object.name or ''\">Marc Demo</t>,</p>\n"
+"    <p style=\"margin: 0px 0px 12px 0px;\">Sua conta em <t t-out=\"object.company_id.name or ''\">YourCompany</t> foi aprovada. Agora você pode entrar com <strong t-out=\"object.login or ''\">marc.demo@example.com</strong> e a senha que escolheu no cadastro.</p>\n"
+"    <p style=\"margin: 16px 0px 16px 0px;\">\n"
+"        <a t-attf-href=\"{{ object.get_base_url() }}/web/login\" style=\"background-color: #875A7B; padding: 8px 16px; text-decoration: none; color: #fff; border-radius: 5px; font-size: 13px;\">Entrar</a>\n"
+"    </p>\n"
+"    <p style=\"margin: 0px;\">Boas-vindas,<br/><t t-out=\"object.company_id.name or ''\">YourCompany</t></p>\n"
+"</div>\n"
+"        "
+
+#. module: website_signup_moderation
+#: model_terms:ir.ui.view,arch_db:website_signup_moderation.signup_pending
+msgid ""
+"<i class=\"fa fa-hourglass-half fa-2x text-muted mb-3\" role=\"img\" aria-"
+"label=\"Waiting\" title=\"Waiting\"/>"
+msgstr ""
+"<i class=\"fa fa-hourglass-half fa-2x text-muted mb-3\" role=\"img\" aria-"
+"label=\"Aguardando\" title=\"Aguardando\"/>"
+
+#. module: website_signup_moderation
+#: model_terms:ir.ui.view,arch_db:website_signup_moderation.signup_pending
+msgid "Account:"
+msgstr "Conta:"
+
+#. module: website_signup_moderation
+#: model:ir.model.fields,field_description:website_signup_moderation.field_signup_reject_wizard__user_ids
+msgid "Accounts"
+msgstr "Contas"
+
+#. module: website_signup_moderation
+#: model:ir.model.fields,help:website_signup_moderation.field_res_config_settings__website_signup_approval
+#: model:ir.model.fields,help:website_signup_moderation.field_website__signup_approval
+msgid ""
+"Accounts created through the sign-up form stay archived until an approver "
+"accepts them."
+msgstr ""
+"Contas criadas pelo formulário de cadastro ficam arquivadas até que um "
+"aprovador as aceite."
+
+#. module: website_signup_moderation
+#: model_terms:ir.ui.view,arch_db:website_signup_moderation.res_config_settings_view_form
+msgid ""
+"Accounts from the sign-up form can't sign in until an approver accepts them"
+msgstr ""
+"Contas do formulário de cadastro não podem entrar até que um aprovador as "
+"aceite"
+
+#. module: website_signup_moderation
+#: model_terms:ir.ui.view,arch_db:website_signup_moderation.res_users_view_list_signup_requests
+msgid "Approve"
+msgstr "Aprovar"
+
+#. module: website_signup_moderation
+#: model:ir.model.fields,field_description:website_signup_moderation.field_res_config_settings__website_signup_approval
+#: model:ir.model.fields,field_description:website_signup_moderation.field_website__signup_approval
+msgid "Approve New Sign-ups"
+msgstr "Aprovar novos cadastros"
+
+#. module: website_signup_moderation
+#: model_terms:ir.ui.view,arch_db:website_signup_moderation.view_users_form_signup_approval
+msgid "Approve Sign-up"
+msgstr "Aprovar cadastro"
+
+#. module: website_signup_moderation
+#: model_terms:ir.ui.view,arch_db:website_signup_moderation.res_config_settings_view_form
+msgid "Approve new sign-ups"
+msgstr "Aprovar novos cadastros"
+
+#. module: website_signup_moderation
+#. odoo-python
+#: code:addons/website_signup_moderation/models/res_users.py:0
+msgid "Approve sign-up of %s"
+msgstr "Aprovar o cadastro de %s"
+
+#. module: website_signup_moderation
+#: model:ir.model.fields.selection,name:website_signup_moderation.selection__res_users__signup_approval_state__approved
+#: model_terms:ir.ui.view,arch_db:website_signup_moderation.res_users_view_search_signup_requests
+msgid "Approved"
+msgstr "Aprovado"
+
+#. module: website_signup_moderation
+#: model_terms:ir.ui.view,arch_db:website_signup_moderation.signup_pending
+msgid "Back to the website"
+msgstr "Voltar ao site"
+
+#. module: website_signup_moderation
+#: model_terms:ir.ui.view,arch_db:website_signup_moderation.signup_reject_wizard_view_form
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: website_signup_moderation
+#: model:ir.model.fields,help:website_signup_moderation.field_res_config_settings__website_signup_trusted_domains
+#: model:ir.model.fields,help:website_signup_moderation.field_website__signup_trusted_domains
+msgid ""
+"Comma-separated email domains (e.g. acme.com, partner.org) whose sign-ups "
+"are approved right away."
+msgstr ""
+"Domínios de e-mail separados por vírgula (ex.: acme.com, partner.org) cujos "
+"cadastros são aprovados na hora."
+
+#. module: website_signup_moderation
+#: model:ir.model,name:website_signup_moderation.model_res_config_settings
+msgid "Config Settings"
+msgstr "Definições de configuração"
+
+#. module: website_signup_moderation
+#: model:ir.model.fields,field_description:website_signup_moderation.field_signup_reject_wizard__create_uid
+msgid "Created by"
+msgstr "Criado por"
+
+#. module: website_signup_moderation
+#: model:ir.model.fields,field_description:website_signup_moderation.field_signup_reject_wizard__create_date
+msgid "Created on"
+msgstr "Criado em"
+
+#. module: website_signup_moderation
+#: model:ir.model.fields,field_description:website_signup_moderation.field_signup_reject_wizard__display_name
+msgid "Display Name"
+msgstr "Nome exibido"
+
+#. module: website_signup_moderation
+#: model:ir.model.fields,field_description:website_signup_moderation.field_signup_reject_wizard__id
+msgid "ID"
+msgstr "ID"
+
+#. module: website_signup_moderation
+#: model:ir.model.fields,field_description:website_signup_moderation.field_signup_reject_wizard__write_uid
+msgid "Last Updated by"
+msgstr "Última atualização por"
+
+#. module: website_signup_moderation
+#: model:ir.model.fields,field_description:website_signup_moderation.field_signup_reject_wizard__write_date
+msgid "Last Updated on"
+msgstr "Última atualização em"
+
+#. module: website_signup_moderation
+#: model_terms:ir.actions.act_window,help:website_signup_moderation.action_signup_requests
+msgid "No sign-up is waiting for approval"
+msgstr "Nenhum cadastro aguardando aprovação"
+
+#. module: website_signup_moderation
+#. odoo-python
+#: code:addons/website_signup_moderation/models/res_users.py:0
+msgid "Only Signup Approvers can approve or reject sign-ups."
+msgstr "Somente aprovadores de cadastro podem aprovar ou recusar cadastros."
+
+#. module: website_signup_moderation
+#: model:ir.model.fields,field_description:website_signup_moderation.field_signup_reject_wizard__reason
+msgid "Reason"
+msgstr "Motivo"
+
+#. module: website_signup_moderation
+#: model:res.groups,comment:website_signup_moderation.group_signup_approver
+msgid ""
+"Receives an activity for every website sign-up waiting for approval and can "
+"approve or reject it."
+msgstr ""
+"Recebe uma atividade para cada cadastro no site aguardando aprovação e pode "
+"aprová-lo ou recusá-lo."
+
+#. module: website_signup_moderation
+#: model_terms:ir.ui.view,arch_db:website_signup_moderation.res_users_view_list_signup_requests
+msgid "Reject"
+msgstr "Recusar"
+
+#. module: website_signup_moderation
+#. odoo-python
+#: code:addons/website_signup_moderation/models/res_users.py:0
+#: model_terms:ir.ui.view,arch_db:website_signup_moderation.signup_reject_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:website_signup_moderation.view_users_form_signup_approval
+msgid "Reject Sign-up"
+msgstr "Recusar cadastro"
+
+#. module: website_signup_moderation
+#: model:ir.model,name:website_signup_moderation.model_signup_reject_wizard
+msgid "Reject Website Sign-up"
+msgstr "Recusar cadastro do site"
+
+#. module: website_signup_moderation
+#: model_terms:ir.ui.view,arch_db:website_signup_moderation.signup_reject_wizard_view_form
+msgid "Reject and Send"
+msgstr "Recusar e enviar"
+
+#. module: website_signup_moderation
+#: model:ir.model.fields.selection,name:website_signup_moderation.selection__res_users__signup_approval_state__rejected
+#: model_terms:ir.ui.view,arch_db:website_signup_moderation.res_users_view_search_signup_requests
+msgid "Rejected"
+msgstr "Recusado"
+
+#. module: website_signup_moderation
+#: model:ir.model.fields,field_description:website_signup_moderation.field_res_users__signup_reject_reason
+msgid "Rejection Reason"
+msgstr "Motivo da recusa"
+
+#. module: website_signup_moderation
+#: model:ir.model.fields,help:website_signup_moderation.field_signup_reject_wizard__reason
+msgid "Sent to the person in the rejection email and kept on the account."
+msgstr "Enviado à pessoa no e-mail de recusa e mantido na conta."
+
+#. module: website_signup_moderation
+#: model:mail.template,description:website_signup_moderation.mail_template_signup_approved
+msgid "Sent when an approver accepts a website sign-up"
+msgstr "Enviado quando um aprovador aceita um cadastro do site"
+
+#. module: website_signup_moderation
+#: model:mail.template,description:website_signup_moderation.mail_template_signup_rejected
+msgid "Sent when an approver rejects a website sign-up, with the reason"
+msgstr "Enviado com o motivo quando um aprovador recusa um cadastro do site"
+
+#. module: website_signup_moderation
+#: model:ir.model.fields,help:website_signup_moderation.field_res_users__signup_approval_state
+msgid ""
+"Set on accounts created through the website sign-up form while approval is "
+"switched on."
+msgstr ""
+"Definido nas contas criadas pelo formulário de cadastro do site enquanto a "
+"aprovação está ativada."
+
+#. module: website_signup_moderation
+#: model:ir.model.fields,field_description:website_signup_moderation.field_res_users__signup_approval_state
+#: model:mail.activity.type,name:website_signup_moderation.mail_activity_signup_approval
+msgid "Sign-up Approval"
+msgstr "Aprovação do cadastro"
+
+#. module: website_signup_moderation
+#. odoo-python
+#: code:addons/website_signup_moderation/models/res_users.py:0
+msgid "Sign-up approved by %s."
+msgstr "Cadastro aprovado por %s."
+
+#. module: website_signup_moderation
+#. odoo-python
+#: code:addons/website_signup_moderation/models/res_users.py:0
+msgid "Sign-up rejected by %(user)s: %(reason)s"
+msgstr "Cadastro recusado por %(user)s: %(reason)s"
+
+#. module: website_signup_moderation
+#: model_terms:ir.ui.view,arch_db:website_signup_moderation.view_users_form_signup_approval
+msgid "Sign-up rejected:"
+msgstr "Cadastro recusado:"
+
+#. module: website_signup_moderation
+#: model_terms:ir.ui.view,arch_db:website_signup_moderation.res_config_settings_view_form
+msgid "Sign-ups from these email domains are approved right away."
+msgstr "Cadastros desses domínios de e-mail são aprovados na hora."
+
+#. module: website_signup_moderation
+#: model_terms:ir.ui.view,arch_db:website_signup_moderation.res_users_view_list_signup_requests
+msgid "Signed Up On"
+msgstr "Cadastrado em"
+
+#. module: website_signup_moderation
+#: model:res.groups,name:website_signup_moderation.group_signup_approver
+msgid "Signup Approver"
+msgstr "Aprovador de cadastros"
+
+#. module: website_signup_moderation
+#: model:ir.actions.act_window,name:website_signup_moderation.action_signup_requests
+#: model:ir.ui.menu,name:website_signup_moderation.menu_signup_requests
+#: model_terms:ir.ui.view,arch_db:website_signup_moderation.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:website_signup_moderation.res_users_view_list_signup_requests
+#: model_terms:ir.ui.view,arch_db:website_signup_moderation.res_users_view_search_signup_requests
+msgid "Signup Requests"
+msgstr "Solicitações de cadastro"
+
+#. module: website_signup_moderation
+#: model_terms:ir.ui.view,arch_db:website_signup_moderation.res_users_view_search_signup_requests
+msgid "Status"
+msgstr "Status"
+
+#. module: website_signup_moderation
+#: model_terms:ir.actions.act_window,help:website_signup_moderation.action_signup_requests
+msgid ""
+"Switch on \"Approve new sign-ups\" in Website settings. New accounts from "
+"the sign-up form will show up here."
+msgstr ""
+"Ative \"Aprovar novos cadastros\" nas configurações do site. As novas contas"
+" do formulário de cadastro aparecerão aqui."
+
+#. module: website_signup_moderation
+#: model_terms:ir.ui.view,arch_db:website_signup_moderation.signup_pending
+msgid "Thanks, your account is waiting for approval"
+msgstr "Obrigado, sua conta está aguardando aprovação"
+
+#. module: website_signup_moderation
+#: model_terms:ir.ui.view,arch_db:website_signup_moderation.signup_reject_wizard_view_form
+msgid ""
+"The account stays archived. The reason is emailed to the person and kept on "
+"the account."
+msgstr ""
+"A conta continua arquivada. O motivo é enviado por e-mail à pessoa e mantido"
+" na conta."
+
+#. module: website_signup_moderation
+#: model_terms:ir.ui.view,arch_db:website_signup_moderation.view_users_form_signup_approval
+msgid ""
+"This account was created through the website sign-up form and is waiting for"
+" approval."
+msgstr ""
+"Esta conta foi criada pelo formulário de cadastro do site e está aguardando "
+"aprovação."
+
+#. module: website_signup_moderation
+#: model:ir.model.fields,field_description:website_signup_moderation.field_res_config_settings__website_signup_trusted_domains
+#: model:ir.model.fields,field_description:website_signup_moderation.field_website__signup_trusted_domains
+msgid "Trusted Email Domains"
+msgstr "Domínios de e-mail confiáveis"
+
+#. module: website_signup_moderation
+#: model:ir.model,name:website_signup_moderation.model_res_users
+msgid "User"
+msgstr "Usuário"
+
+#. module: website_signup_moderation
+#: model:ir.model.fields.selection,name:website_signup_moderation.selection__res_users__signup_approval_state__pending
+#: model_terms:ir.ui.view,arch_db:website_signup_moderation.res_users_view_search_signup_requests
+msgid "Waiting for Approval"
+msgstr "Aguardando aprovação"
+
+#. module: website_signup_moderation
+#: model_terms:ir.ui.view,arch_db:website_signup_moderation.signup_pending
+msgid ""
+"We have received your sign-up. Someone from our team will review it, and "
+"we'll email you as soon as you can sign in."
+msgstr ""
+"Recebemos seu cadastro. Alguém da nossa equipe vai analisá-lo e enviaremos "
+"um e-mail assim que você puder entrar."
+
+#. module: website_signup_moderation
+#: model:ir.model,name:website_signup_moderation.model_website
+msgid "Website"
+msgstr "Site"
+
+#. module: website_signup_moderation
+#: model:mail.template,name:website_signup_moderation.mail_template_signup_approved
+msgid "Website: Sign-up Approved"
+msgstr "Site: cadastro aprovado"
+
+#. module: website_signup_moderation
+#: model:mail.template,name:website_signup_moderation.mail_template_signup_rejected
+msgid "Website: Sign-up Rejected"
+msgstr "Site: cadastro recusado"
+
+#. module: website_signup_moderation
+#: model:mail.template,subject:website_signup_moderation.mail_template_signup_approved
+msgid "Your account at {{ object.company_id.name }} is approved"
+msgstr "Sua conta em {{ object.company_id.name }} foi aprovada"
+
+#. module: website_signup_moderation
+#. odoo-python
+#: code:addons/website_signup_moderation/controllers/main.py:0
+msgid ""
+"Your account is waiting for approval. We'll email you as soon as you can "
+"sign in."
+msgstr ""
+"Sua conta está aguardando aprovação. Enviaremos um e-mail assim que você "
+"puder entrar."
+
+#. module: website_signup_moderation
+#: model:mail.template,subject:website_signup_moderation.mail_template_signup_rejected
+msgid "Your sign-up at {{ object.company_id.name }}"
+msgstr "Seu cadastro em {{ object.company_id.name }}"
+
+#. module: website_signup_moderation
+#. odoo-python
+#: code:addons/website_signup_moderation/controllers/main.py:0
+msgid "Your sign-up was not approved."
+msgstr "Seu cadastro não foi aprovado."
+
+#. module: website_signup_moderation
+#: model_terms:ir.ui.view,arch_db:website_signup_moderation.res_config_settings_view_form
+msgid "acme.com, partner.org"
+msgstr "acme.com, partner.org"
+
+#. module: website_signup_moderation
+#: model_terms:ir.ui.view,arch_db:website_signup_moderation.signup_reject_wizard_view_form
+msgid "e.g. We only open accounts for registered resellers."
+msgstr "ex.: Só abrimos contas para revendedores cadastrados."

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mail_template_signup_approved" model="mail.template">
+        <field name="name">Website: Sign-up Approved</field>
+        <field name="model_id" ref="base.model_res_users"/>
+        <field name="subject">Your account at {{ object.company_id.name }} is approved</field>
+        <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="email_to">{{ object.email_formatted }}</field>
+        <field name="lang">{{ object.lang }}</field>
+        <field name="description">Sent when an approver accepts a website sign-up</field>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px; font-size: 13px;">
+    <p style="margin: 0px 0px 12px 0px;">Hello <t t-out="object.partner_id.child_ids[:1].name or object.name or ''">Marc Demo</t>,</p>
+    <p style="margin: 0px 0px 12px 0px;">Your account at <t t-out="object.company_id.name or ''">YourCompany</t> has been approved. You can now sign in with <strong t-out="object.login or ''">marc.demo@example.com</strong> and the password you chose when you signed up.</p>
+    <p style="margin: 16px 0px 16px 0px;">
+        <a t-attf-href="{{ object.get_base_url() }}/web/login" style="background-color: #875A7B; padding: 8px 16px; text-decoration: none; color: #fff; border-radius: 5px; font-size: 13px;">Sign in</a>
+    </p>
+    <p style="margin: 0px;">Welcome aboard,<br/><t t-out="object.company_id.name or ''">YourCompany</t></p>
+</div>
+        </field>
+    </record>
+
+    <record id="mail_template_signup_rejected" model="mail.template">
+        <field name="name">Website: Sign-up Rejected</field>
+        <field name="model_id" ref="base.model_res_users"/>
+        <field name="subject">Your sign-up at {{ object.company_id.name }}</field>
+        <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="email_to">{{ object.email_formatted }}</field>
+        <field name="lang">{{ object.lang }}</field>
+        <field name="description">Sent when an approver rejects a website sign-up, with the reason</field>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px; font-size: 13px;">
+    <p style="margin: 0px 0px 12px 0px;">Hello <t t-out="object.partner_id.child_ids[:1].name or object.name or ''">Marc Demo</t>,</p>
+    <p style="margin: 0px 0px 12px 0px;">Thank you for signing up at <t t-out="object.company_id.name or ''">YourCompany</t>. We have reviewed your request and can't open an account for you.</p>
+    <p style="margin: 0px 0px 12px 0px;" t-if="object.signup_reject_reason">Reason: <t t-out="object.signup_reject_reason or ''">We only open accounts for registered resellers.</t></p>
+    <p style="margin: 0px;">If you think this is a mistake, simply reply to this email.<br/><t t-out="object.company_id.name or ''">YourCompany</t></p>
+</div>
+        </field>
+    </record>
+</odoo>

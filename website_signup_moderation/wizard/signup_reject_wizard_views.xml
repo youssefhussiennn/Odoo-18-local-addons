@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="signup_reject_wizard_view_form" model="ir.ui.view">
+        <field name="name">signup.reject.wizard.view.form</field>
+        <field name="model">signup.reject.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Reject Sign-up">
+                <group>
+                    <field name="user_ids" widget="many2many_tags" readonly="1"/>
+                    <field name="reason" placeholder="e.g. We only open accounts for registered resellers."/>
+                </group>
+                <p class="text-muted">
+                    The account stays archived. The reason is emailed to the person and kept on the account.
+                </p>
+                <footer>
+                    <button name="action_reject" type="object" string="Reject and Send" class="btn-primary" data-hotkey="q"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

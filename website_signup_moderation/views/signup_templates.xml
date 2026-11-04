@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="signup_pending" name="Sign-up Waiting for Approval">
+        <t t-call="web.login_layout">
+            <div class="o_signup_pending text-center pt-4">
+                <i class="fa fa-hourglass-half fa-2x text-muted mb-3" role="img" aria-label="Waiting" title="Waiting"/>
+                <h4 class="mb-3">Thanks, your account is waiting for approval</h4>
+                <p>We have received your sign-up. Someone from our team will review it, and we'll email you as soon as you can sign in.</p>
+                <p t-if="login" class="text-muted">Account: <strong t-out="login"/></p>
+                <a href="/" class="btn btn-primary mt-2">Back to the website</a>
+            </div>
+        </t>
+    </template>
+
+    <!-- Customer details asked on the free sign-up form (same fields as the portal My Account page) -->
+    <template id="signup_fields_extra" name="Sign-up Customer Details" inherit_id="auth_signup.fields">
+        <xpath expr="//div[hasclass('field-name')]" position="after">
+            <t t-if="show_signup_extra">
+                <div class="mb-3 field-company_name">
+                    <label for="company_name">Company Name</label>
+                    <input type="text" name="company_name" id="company_name" t-att-value="company_name"
+                           class="form-control form-control-sm" required="required"/>
+                </div>
+                <div class="mb-3 field-vat">
+                    <label for="vat">VAT Number</label>
+                    <input type="text" name="vat" id="vat" t-att-value="vat"
+                           class="form-control form-control-sm" />
+                </div>
+                <div class="mb-3 field-phone">
+                    <label for="phone">Phone</label>
+                    <input type="tel" name="phone" id="phone" t-att-value="phone"
+                           class="form-control form-control-sm" required="required"/>
+                </div>
+                <div class="mb-3 field-street">
+                    <label for="street">Street</label>
+                    <input type="text" name="street" id="street" t-att-value="street"
+                           class="form-control form-control-sm" />
+                </div>
+                <div class="mb-3 field-street2">
+                    <label for="street2">Street 2</label>
+                    <input type="text" name="street2" id="street2" t-att-value="street2"
+                           class="form-control form-control-sm"/>
+                </div>
+                <div class="mb-3 field-city">
+                    <label for="city">City</label>
+                    <input type="text" name="city" id="city" t-att-value="city"
+                           class="form-control form-control-sm" />
+                </div>
+                <div class="mb-3 field-zip">
+                    <label for="zip">Zip / Postal Code</label>
+                    <input type="text" name="zip" id="zip" t-att-value="zip_code"
+                           class="form-control form-control-sm" required="required"/>
+                </div>
+                <div class="mb-3 field-country_id">
+                    <label for="country_id">Country</label>
+                    <select name="country_id" id="country_id" class="form-select form-select-sm" required="required">
+                        <option value="">Country...</option>
+                        <t t-foreach="countries" t-as="country">
+                            <option t-att-value="country.id"
+                                    t-att-selected="'selected' if str(country.id) == str(country_id or '') else None">
+                                <t t-out="country.name"/>
+                            </option>
+                        </t>
+                    </select>
+                </div>
+                <div class="mb-3 field-invoice_sending_method" t-if="invoice_sending_methods">
+                    <label for="invoice_sending_method">Receive invoices</label>
+                    <select name="invoice_sending_method" id="invoice_sending_method"
+                            class="form-select form-select-sm" required="required">
+                        <t t-foreach="invoice_sending_methods" t-as="method">
+                            <option t-att-value="method[0]"
+                                    t-att-selected="'selected' if method[0] == invoice_sending_method else None">
+                                <t t-out="method[1]"/>
+                            </option>
+                        </t>
+                    </select>
+                </div>
+            </t>
+        </xpath>
+    </template>
+</odoo>

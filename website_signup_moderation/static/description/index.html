@@ -1,0 +1,316 @@
+<!-- Website Signup Approval by Awins -->
+<link rel="stylesheet" type="text/css" href="https://apps.odoo.com/web/assets/1/4b2cae2/web.assets_frontend.min.css" />
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<!--
+  Tokens (inline, no <style> allowed on the store):
+  ink #14212b &#183; slate #51606e &#183; rule #dde3e9 &#183; panel #f2f4f7 &#183; paper #ffffff &#183; accent #57534e &#183; accent tint #ece9e6
+  display: 'Bricolage Grotesque' &#183; body: 'Source Sans 3' &#183; mono: 'IBM Plex Mono' (each with a system fallback)
+-->
+
+<div class="container x_wd" style="max-width: 1120px; padding-top: 2.5rem; padding-bottom: 3rem; color: #14212b; font-family: 'Source Sans 3', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 17px; line-height: 1.6;">
+
+    <!-- 1. MASTHEAD: breadcrumb, name, one sentence, statusbar, framed screen + facts sheet -->
+    <div style="font-family: 'IBM Plex Mono', SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.78rem; color: #51606e; margin-bottom: 1.25rem;">
+        Apps <span style="color: #b3bdc7;">/</span> Awins <span style="color: #b3bdc7;">/</span> <span style="color: #14212b;">website_signup_moderation</span>
+    </div>
+
+    <div class="row g-4 align-items-end" style="margin-bottom: 1.75rem;">
+        <div class="col-lg-8" style="min-width: 0;">
+            <h1 style="font-family: 'Bricolage Grotesque', 'Segoe UI', Helvetica, Arial, sans-serif; font-weight: 800; font-size: 3rem; line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 0.9rem 0; color: #14212b;">
+                Website Signup Approval</h1>
+            <p style="font-size: 1.2rem; line-height: 1.55; color: #2c3a46; margin: 0; max-width: 40rem;">
+                New accounts from your website's sign-up form wait for your approval before they can sign in. The visitor sees a clear waiting message, and you approve or reject them from one list.</p>
+        </div>
+        <div class="col-lg-4">
+            <!-- statusbar: the three stages explained under "Getting started" -->
+            <div style="font-size: 0.82rem; font-weight: 600; line-height: 2.2;">
+                <span style="display: inline-block; background-color: #f2f4f7; color: #51606e; padding: 0.35rem 0.9rem; border-radius: 999px;">Install</span><span style="color: #8a97a4; margin: 0 0.35rem;">&#8250;</span><!-- BAR:CONFIGURE --><span style="display: inline-block; background-color: #f2f4f7; color: #51606e; padding: 0.35rem 0.9rem; border-radius: 999px;">Configure</span><span style="color: #8a97a4; margin: 0 0.35rem;">&#8250;</span><!-- /BAR:CONFIGURE --><span style="display: inline-block; background-color: #57534e; color: #ffffff; padding: 0.35rem 0.9rem; border-radius: 999px;">Use</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4" style="margin-bottom: 4rem;">
+        <div class="col-lg-8" style="min-width: 0;">
+            <div style="border: 1px solid #dde3e9; border-radius: 8px; background-color: #ffffff;">
+                <div style="background-color: #f2f4f7; border-bottom: 1px solid #dde3e9; border-radius: 8px 8px 0 0; padding: 0.45rem 0.9rem; font-family: 'IBM Plex Mono', SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.74rem; color: #51606e;">
+                    /odoo/action-website_signup_moderation.action_signup_requests</div>
+                <img src="images/masthead.png" alt="Website Signup Approval in the Odoo backend" class="img-fluid d-block w-100"
+                    onerror="this.src='https://placehold.co/1280x720/f2f4f7/8a97a4?text=Screenshot';" />
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <!-- facts sheet -->
+            <div style="background-color: #f2f4f7; border-radius: 8px; padding: 1.25rem 1.35rem; font-size: 0.92rem;">
+                <img src="icon.png" alt="" style="width: 48px; height: 48px; border-radius: 10px; margin-bottom: 1rem;" onerror="this.style.display='none';" />
+                <table style="width: 100%; border-collapse: collapse;">
+                    <tr><td style="font-family: 'IBM Plex Mono', SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: #51606e; padding: 0.3rem 0.75rem 0.3rem 0; vertical-align: top; width: 7.2rem;">Odoo</td><td style="font-weight: 600; padding: 0.3rem 0; vertical-align: top;">16.0, 17.0, 18.0, 19.0, 20.0</td></tr>
+                    <tr><td style="font-family: 'IBM Plex Mono', SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: #51606e; padding: 0.3rem 0.75rem 0.3rem 0; vertical-align: top; width: 7.2rem;">Editions</td><td style="font-weight: 600; padding: 0.3rem 0; vertical-align: top;">Community, Enterprise</td></tr>
+                    <!-- LANG --><tr><td style="font-family: 'IBM Plex Mono', SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: #51606e; padding: 0.3rem 0.75rem 0.3rem 0; vertical-align: top; width: 7.2rem;">Languages</td><td style="font-weight: 600; padding: 0.3rem 0; vertical-align: top;">English, French, Spanish, German, Italian, Portuguese (Brazil), Dutch, Chinese (Simplified), Japanese, Arabic, Russian</td></tr><!-- /LANG -->
+                    <tr><td style="font-family: 'IBM Plex Mono', SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: #51606e; padding: 0.3rem 0.75rem 0.3rem 0; vertical-align: top; width: 7.2rem;">Works with</td><td style="font-weight: 600; padding: 0.3rem 0; vertical-align: top;">Website (no eCommerce or Invoicing needed)</td></tr>
+                    <tr><td style="font-family: 'IBM Plex Mono', SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: #51606e; padding: 0.3rem 0.75rem 0.3rem 0; vertical-align: top; width: 7.2rem;">Licence</td><td style="font-weight: 600; padding: 0.3rem 0; vertical-align: top;">LGPL-3, free</td></tr>
+                    <tr><td style="font-family: 'IBM Plex Mono', SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: #51606e; padding: 0.3rem 0.75rem 0.3rem 0; vertical-align: top; width: 7.2rem;">Tests</td><td style="font-weight: 600; padding: 0.3rem 0; vertical-align: top;">11 automated, run on every version</td></tr>
+                    <tr><td style="font-family: 'IBM Plex Mono', SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: #51606e; padding: 0.3rem 0.75rem 0.3rem 0; vertical-align: top; width: 7.2rem;">Module</td><td style="font-family: 'IBM Plex Mono', SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.82rem; padding: 0.3rem 0; vertical-align: top;">website_<wbr>signup_<wbr>moderation</td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. THE SITUATION -->
+    <div class="row g-4" style="margin-bottom: 4rem;">
+        <div class="col-lg-3">
+            <h2 style="font-family: 'Bricolage Grotesque', 'Segoe UI', Helvetica, Arial, sans-serif; font-weight: 600; font-size: 1.05rem; color: #57534e; margin: 0.35rem 0 0 0;">The situation</h2>
+        </div>
+        <div class="col-lg-8" style="min-width: 0;">
+            <p style="font-size: 1.12rem; margin: 0 0 1rem 0; max-width: 40rem;">With Customer Account set to Free sign up, anyone who fills in /web/signup gets a portal account and is signed in on the spot. Bots, competitors and people you don't sell to end up in your portal. Odoo offers no step in between: it's open to everyone, or invitation only.</p>
+            <p style="font-size: 1.12rem; margin: 0; max-width: 40rem;">This module adds that step. A new sign-up is created archived and waits in Website &#8250; Signup Requests. The visitor is told the account is waiting for approval, and you approve or reject it with one click. Sign-ups from domains you trust, like acme.com, get in straight away.</p>
+        </div>
+    </div>
+
+    <!-- 3. WHAT IT ADDS: one row per real addition; tag = the real field / menu / report name -->
+    <div class="row g-4" style="margin-bottom: 4rem;">
+        <div class="col-lg-3">
+            <h2 style="font-family: 'Bricolage Grotesque', 'Segoe UI', Helvetica, Arial, sans-serif; font-weight: 600; font-size: 1.05rem; color: #57534e; margin: 0.35rem 0 0 0;">What it adds</h2>
+        </div>
+        <div class="col-lg-9" style="min-width: 0;">
+            
+            <div class="row g-2" style="padding: 1.1rem 0; border-top: 1px solid #dde3e9;">
+                <div class="col-md-4">
+                    <span style="display: inline-block; font-family: 'IBM Plex Mono', SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.78rem; background-color: #ece9e6; color: #14212b; padding: 0.2rem 0.55rem; border-radius: 4px;">Approve new sign-ups</span>
+                </div>
+                <div class="col-md-8" style="min-width: 0;">
+                    <div style="font-weight: 600; margin-bottom: 0.2rem;">A switch per website</div>
+                    <div style="color: #2c3a46;">It sits in Website settings next to Customer Account and shows once Free sign up is chosen. Each website has its own switch and its own trusted domains.</div>
+                </div>
+            </div>
+            
+            <div class="row g-2" style="padding: 1.1rem 0; border-top: 1px solid #dde3e9;">
+                <div class="col-md-4">
+                    <span style="display: inline-block; font-family: 'IBM Plex Mono', SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.78rem; background-color: #ece9e6; color: #14212b; padding: 0.2rem 0.55rem; border-radius: 4px;">/web/signup</span>
+                </div>
+                <div class="col-md-8" style="min-width: 0;">
+                    <div style="font-weight: 600; margin-bottom: 0.2rem;">A clear waiting page</div>
+                    <div style="color: #2c3a46;">After submitting the form the visitor reads "Thanks, your account is waiting for approval" instead of being logged in. Trying to sign in before approval shows the same explanation, not "Wrong login/password".</div>
+                    <div style="color: #51606e; font-size: 0.9rem; margin-top: 0.35rem;"><span style="font-weight: 600;">Without it:</span> the visitor is inside the portal the moment the form is sent.</div>
+                </div>
+            </div>
+            
+            <div class="row g-2" style="padding: 1.1rem 0; border-top: 1px solid #dde3e9;">
+                <div class="col-md-4">
+                    <span style="display: inline-block; font-family: 'IBM Plex Mono', SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.78rem; background-color: #ece9e6; color: #14212b; padding: 0.2rem 0.55rem; border-radius: 4px;">Website &#8250; Signup Requests</span>
+                </div>
+                <div class="col-md-8" style="min-width: 0;">
+                    <div style="font-weight: 600; margin-bottom: 0.2rem;">One list to decide</div>
+                    <div style="color: #2c3a46;">Pending, approved and rejected sign-ups with the date they signed up. Approve and Reject sit on every row, and on a selection of rows when you want to handle several at once.</div>
+                </div>
+            </div>
+            
+            <div class="row g-2" style="padding: 1.1rem 0; border-top: 1px solid #dde3e9;">
+                <div class="col-md-4">
+                    <span style="display: inline-block; font-family: 'IBM Plex Mono', SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.78rem; background-color: #ece9e6; color: #14212b; padding: 0.2rem 0.55rem; border-radius: 4px;">Trusted Email Domains</span>
+                </div>
+                <div class="col-md-8" style="min-width: 0;">
+                    <div style="font-weight: 600; margin-bottom: 0.2rem;">Known domains skip the queue</div>
+                    <div style="color: #2c3a46;">Enter acme.com, partner.org and sign-ups from exactly those domains are approved at once and listed as Approved. A subdomain such as mail.acme.com is not trusted.</div>
+                </div>
+            </div>
+            
+            <div class="row g-2" style="padding: 1.1rem 0; border-top: 1px solid #dde3e9;">
+                <div class="col-md-4">
+                    <span style="display: inline-block; font-family: 'IBM Plex Mono', SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.78rem; background-color: #ece9e6; color: #14212b; padding: 0.2rem 0.55rem; border-radius: 4px;">Reject Sign-up</span>
+                </div>
+                <div class="col-md-8" style="min-width: 0;">
+                    <div style="font-weight: 600; margin-bottom: 0.2rem;">Reject with a reason</div>
+                    <div style="color: #2c3a46;">A small dialog asks why. The account stays archived, the reason goes out in the rejection email and is shown on the user form.</div>
+                    <div style="color: #51606e; font-size: 0.9rem; margin-top: 0.35rem;"><span style="font-weight: 600;">Without it:</span> you'd archive or delete the user and write to them yourself.</div>
+                </div>
+            </div>
+            
+            <div class="row g-2" style="padding: 1.1rem 0; border-top: 1px solid #dde3e9;">
+                <div class="col-md-4">
+                    <span style="display: inline-block; font-family: 'IBM Plex Mono', SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.78rem; background-color: #ece9e6; color: #14212b; padding: 0.2rem 0.55rem; border-radius: 4px;">Signup Approver</span>
+                </div>
+                <div class="col-md-8" style="min-width: 0;">
+                    <div style="font-weight: 600; margin-bottom: 0.2rem;">An activity for each approver</div>
+                    <div style="color: #2c3a46;">Every held sign-up creates a Sign-up Approval activity for each member of the Signup Approver group. Administrators are in it by default. Approving or rejecting marks the activity done in the contact's chatter.</div>
+                </div>
+            </div>
+            
+            <div class="row g-2" style="padding: 1.1rem 0; border-top: 1px solid #dde3e9;">
+                <div class="col-md-4">
+                    <span style="display: inline-block; font-family: 'IBM Plex Mono', SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.78rem; background-color: #ece9e6; color: #14212b; padding: 0.2rem 0.55rem; border-radius: 4px;">Website: Sign-up Approved</span>
+                </div>
+                <div class="col-md-8" style="min-width: 0;">
+                    <div style="font-weight: 600; margin-bottom: 0.2rem;">An email on both outcomes</div>
+                    <div style="color: #2c3a46;">Approving unarchives the account and emails the person that they can sign in with the password they chose. Both emails are ordinary mail templates you can edit.</div>
+                </div>
+            </div>
+            
+            <div class="row g-2" style="padding: 1.1rem 0; border-top: 1px solid #dde3e9;">
+                <div class="col-md-4">
+                    <span style="display: inline-block; font-family: 'IBM Plex Mono', SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.78rem; background-color: #ece9e6; color: #14212b; padding: 0.2rem 0.55rem; border-radius: 4px;">Invited users</span>
+                </div>
+                <div class="col-md-8" style="min-width: 0;">
+                    <div style="font-weight: 600; margin-bottom: 0.2rem;">Invitations go through as before</div>
+                    <div style="color: #2c3a46;">People you invite through Grant portal access, and users you create in Settings, are never held.</div>
+                </div>
+            </div>
+            
+            <div style="border-top: 1px solid #dde3e9;"></div>
+        </div>
+    </div>
+
+    <!-- 4. GETTING STARTED: the three statusbar stages, in order -->
+    <div style="margin-bottom: 4rem;">
+        <h2 style="font-family: 'Bricolage Grotesque', 'Segoe UI', Helvetica, Arial, sans-serif; font-weight: 800; font-size: 2rem; letter-spacing: -0.02em; margin: 0 0 2rem 0;">Getting started</h2>
+
+        <div class="row g-4" style="margin-bottom: 2.5rem;">
+            <div class="col-lg-3">
+                <span style="display: inline-block; background-color: #f2f4f7; color: #51606e; font-size: 0.82rem; font-weight: 600; padding: 0.35rem 0.9rem; border-radius: 999px;">Install</span>
+            </div>
+            <div class="col-lg-8" style="min-width: 0;">
+                <p style="margin: 0 0 0.5rem 0;">Open Apps, clear the Apps filter, search for Website Signup Approval and click Activate. It needs Website only.</p>
+                <code style="font-family: 'IBM Plex Mono', SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.8rem; color: #14212b; background-color: #f2f4f7; padding: 0.15rem 0.45rem; border-radius: 4px;">Apps &#8250; website_signup_moderation &#8250; Activate</code>
+            </div>
+        </div>
+
+        <!-- STAGE:CONFIGURE -->
+        <div class="row g-4" style="margin-bottom: 2.5rem;">
+            <div class="col-lg-3">
+                <span style="display: inline-block; background-color: #f2f4f7; color: #51606e; font-size: 0.82rem; font-weight: 600; padding: 0.35rem 0.9rem; border-radius: 999px;">Configure</span>
+            </div>
+            <div class="col-lg-9" style="min-width: 0;">
+                <p style="margin: 0 0 0.5rem 0; max-width: 40rem;">Set Customer Account to Free sign up, tick Approve new sign-ups and, if you like, list your Trusted Email Domains. Add the Signup Approver group to any user besides administrators who should decide on new accounts.</p>
+                <code style="font-family: 'IBM Plex Mono', SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.8rem; color: #14212b; background-color: #f2f4f7; padding: 0.15rem 0.45rem; border-radius: 4px;">Website &#8250; Configuration &#8250; Settings &#8250; Privacy</code>
+                <img src="images/configure.png" alt="Settings for Website Signup Approval" class="img-fluid d-block w-100"
+                    style="margin-top: 1.25rem; border: 1px solid #dde3e9; border-radius: 8px;"
+                    onerror="this.src='https://placehold.co/1280x720/f2f4f7/8a97a4?text=Settings';" />
+            </div>
+        </div>
+
+        <!-- /STAGE:CONFIGURE -->
+        <div class="row g-4">
+            <div class="col-lg-3">
+                <span style="display: inline-block; background-color: #57534e; color: #ffffff; font-size: 0.82rem; font-weight: 600; padding: 0.35rem 0.9rem; border-radius: 999px;">Use</span>
+            </div>
+            <div class="col-lg-9" style="min-width: 0;">
+                <p style="margin: 0 0 1.25rem 0; max-width: 40rem;">When someone signs up, the account appears in Website &#8250; Signup Requests and every approver gets an activity. Click Approve or Reject on the row, or select several rows and use the buttons above the list.</p>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <img src="images/use_1.png" alt="What the visitor sees right after sending the sign-up form." class="img-fluid d-block w-100" style="border: 1px solid #dde3e9; border-radius: 8px;"
+                            onerror="this.src='https://placehold.co/1280x720/f2f4f7/8a97a4?text=Screen';" />
+                        <div style="font-size: 0.85rem; color: #51606e; margin-top: 0.5rem;">What the visitor sees right after sending the sign-up form.</div>
+                    </div>
+                    <div class="col-md-6">
+                        <img src="images/use_2.png" alt="Reject asks for a reason, which is sent in the rejection email and kept on the account." class="img-fluid d-block w-100" style="border: 1px solid #dde3e9; border-radius: 8px;"
+                            onerror="this.src='https://placehold.co/1280x720/f2f4f7/8a97a4?text=Screen';" />
+                        <div style="font-size: 0.85rem; color: #51606e; margin-top: 0.5rem;">Reject asks for a reason, which is sent in the rejection email and kept on the account.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. FINE PRINT: questions this module really raises -->
+    <div style="background-color: #f2f4f7; border-radius: 12px; padding: 2.25rem 1.75rem; margin-bottom: 4rem;">
+        <h2 style="font-family: 'Bricolage Grotesque', 'Segoe UI', Helvetica, Arial, sans-serif; font-weight: 800; font-size: 2rem; letter-spacing: -0.02em; margin: 0 0 1.75rem 0;">Fine print</h2>
+        <div class="row g-4">
+            
+            <div class="col-md-6">
+                <div style="font-weight: 600; margin-bottom: 0.3rem;">What happens to the account while it waits?</div>
+                <div style="color: #2c3a46; font-size: 0.97rem;">It exists but is archived, so it can't sign in at all. Approving unarchives it and the password the visitor chose works from then on.</div>
+            </div>
+            
+            <div class="col-md-6">
+                <div style="font-weight: 600; margin-bottom: 0.3rem;">Can someone sign up again after being rejected?</div>
+                <div style="color: #2c3a46; font-size: 0.97rem;">Not with the same email. The archived account still holds that address, so the form says it's already registered. Approve the account later, or delete it to free the address.</div>
+            </div>
+            
+            <div class="col-md-6">
+                <div style="font-weight: 600; margin-bottom: 0.3rem;">Does it need eCommerce?</div>
+                <div style="color: #2c3a46; font-size: 0.97rem;">No. It depends on Website and the standard sign-up module only, and works the same with or without eCommerce installed.</div>
+            </div>
+            
+            <div class="col-md-6">
+                <div style="font-weight: 600; margin-bottom: 0.3rem;">Where can I run it?</div>
+                <div style="color: #2c3a46; font-size: 0.97rem;">On Odoo.sh and on your own server, Community or Enterprise, versions 16.0 to 20.0. Odoo Online doesn't accept third-party modules.</div>
+            </div>
+            <div class="col-md-6">
+                <div style="font-weight: 600; margin-bottom: 0.3rem;">What doesn't it do?</div>
+                <div style="color: #2c3a46; font-size: 0.97rem;">No document upload or extra fields on the sign-up form, no captcha (Odoo's own reCAPTCHA module covers that) and no automatic rejection rules. Trusted domains match the exact domain only. It doesn't moderate portal invitations or users created in the backend. Accounts created through an OAuth login button (Google and others) are held as well, but the visitor gets Odoo's standard login error rather than the waiting page.</div>
+            </div>
+            <div class="col-md-6">
+                <div style="font-weight: 600; margin-bottom: 0.3rem;">Can you adapt it for us?</div>
+                <div style="color: #2c3a46; font-size: 0.97rem;">Yes. Email <span style="font-weight: 600;">odoo.expert.111@gmail.com</span> with your Odoo version and what you'd like changed.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. LOG (release notes as a chatter thread, newest first) -->
+    <div class="row g-4" style="margin-bottom: 4rem;">
+        <div class="col-lg-3">
+            <h2 style="font-family: 'Bricolage Grotesque', 'Segoe UI', Helvetica, Arial, sans-serif; font-weight: 600; font-size: 1.05rem; color: #57534e; margin: 0.35rem 0 0 0;">Log</h2>
+        </div>
+        <div class="col-lg-8" style="min-width: 0;">
+            <!-- LANG --><div style="border-left: 3px solid #57534e; padding-left: 1rem; margin-bottom: 1.25rem;">
+                <div style="font-family: 'IBM Plex Mono', SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.8rem; color: #51606e;">18.0.1.0.0 &#183; Oct 2026</div>
+                <div style="color: #2c3a46;">Translated into ten languages besides English. The waiting page, the login message, both emails, the Signup Requests list and the settings follow the visitor's or user's language.</div>
+            </div><!-- /LANG -->
+            <div style="border-left: 3px solid #57534e; padding-left: 1rem;">
+                <div style="font-family: 'IBM Plex Mono', SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.8rem; color: #51606e;">18.0.1.0.0 &#183; Oct 2026</div>
+                <div style="color: #2c3a46;">First release, published for Odoo 16.0 to 20.0.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. CONTACT -->
+    <div class="row g-4 align-items-center" style="border: 2px solid #14212b; border-radius: 12px; padding: 1.75rem 1.25rem; margin: 0 0 4rem 0;">
+        <div class="col-md-8" style="min-width: 0;">
+            <h2 style="font-family: 'Bricolage Grotesque', 'Segoe UI', Helvetica, Arial, sans-serif; font-weight: 800; font-size: 1.6rem; letter-spacing: -0.02em; margin: 0 0 0.5rem 0;">Need an extra question on the sign-up form?</h2>
+            <p style="color: #2c3a46; margin: 0 0 1rem 0;">Tell us what you'd like to ask new users and your Odoo version, and we'll tell you what it takes.</p>
+            <a href="mailto:odoo.expert.111@gmail.com?subject=Website%20Signup%20Approval%20on%20Odoo%2018.0&body=Hi%20Awins%2C%0A%0AI%20run%20Website%20Signup%20Approval%20on%20Odoo%2018.0%20%28Community%20%2F%20Enterprise%2C%20on-premise%20%2F%20Odoo.sh%29.%0A%0AWhat%20I%20need%20help%20with%3A%0A%0A%0AThanks%2C%0A"
+                style="display: inline-block; background-color: #14212b; color: #ffffff; text-decoration: none; font-weight: 600; padding: 0.55rem 1.1rem; border-radius: 6px; font-size: 0.95rem;">Email odoo.expert.111@gmail.com</a>
+        </div>
+        <div class="col-md-4 text-md-end">
+            <img src="images/email_qr.png" alt="QR code: email Awins about this module" style="width: 168px; height: 168px;" onerror="this.style.display='none';" />
+        </div>
+    </div>
+
+    <!-- RECOMMENDATIONS:START (filled by awins-app/scripts/recommend.py; removed when < 3 other Awins apps) -->
+    <div style="margin-bottom: 4rem;">
+        <h2 style="font-family: 'Bricolage Grotesque', 'Segoe UI', Helvetica, Arial, sans-serif; font-weight: 800; font-size: 2rem; letter-spacing: -0.02em; margin: 0 0 1.5rem 0;">Also by Awins</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <a href="https://apps.odoo.com/apps/modules/18.0/website_announcement_bar_schedule" target="_blank" style="display: block; text-decoration: none; color: #14212b;">
+                    <img src="images/rec_website_announcement_bar_schedule.png" alt="Website Announcement Bars" class="img-fluid d-block w-100" style="border-radius: 8px; margin-bottom: 0.6rem;"
+                        onerror="this.style.display='none';" />
+                    <span style="font-weight: 600;">Website Announcement Bars</span>
+                    <span style="display: block; font-family: 'IBM Plex Mono', SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.72rem; color: #51606e;">website_announcement_bar_schedule</span>
+                </a>
+            </div>
+            <div class="col-md-4">
+                <a href="https://apps.odoo.com/apps/modules/18.0/website_maintenance_gate" target="_blank" style="display: block; text-decoration: none; color: #14212b;">
+                    <img src="images/rec_website_maintenance_gate.png" alt="Website Maintenance Gate" class="img-fluid d-block w-100" style="border-radius: 8px; margin-bottom: 0.6rem;"
+                        onerror="this.style.display='none';" />
+                    <span style="font-weight: 600;">Website Maintenance Gate</span>
+                    <span style="display: block; font-family: 'IBM Plex Mono', SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.72rem; color: #51606e;">website_maintenance_gate</span>
+                </a>
+            </div>
+            <div class="col-md-4">
+                <a href="https://apps.odoo.com/apps/modules/18.0/website_login_wall" target="_blank" style="display: block; text-decoration: none; color: #14212b;">
+                    <img src="images/rec_website_login_wall.png" alt="Website Login Wall" class="img-fluid d-block w-100" style="border-radius: 8px; margin-bottom: 0.6rem;"
+                        onerror="this.style.display='none';" />
+                    <span style="font-weight: 600;">Website Login Wall</span>
+                    <span style="display: block; font-family: 'IBM Plex Mono', SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.72rem; color: #51606e;">website_login_wall</span>
+                </a>
+            </div>
+        </div>
+    </div>
+    <!-- RECOMMENDATIONS:END -->
+
+    <!-- 8. COLOPHON -->
+    <div class="d-flex flex-wrap justify-content-between" style="border-top: 1px solid #dde3e9; padding-top: 1.25rem; font-size: 0.82rem; color: #51606e;">
+        <span><span style="font-family: 'Bricolage Grotesque', 'Segoe UI', Helvetica, Arial, sans-serif; font-weight: 800; color: #14212b;">Awins</span> builds small Odoo modules that do one job.</span>
+        <span style="font-family: 'IBM Plex Mono', SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.75rem;">website_signup_moderation &#183; 18.0.1.0.0</span>
+    </div>
+</div>

@@ -1,0 +1,416 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* website_signup_moderation
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-13 05:25+0000\n"
+"PO-Revision-Date: 2026-10-13 05:25+0000\n"
+"Last-Translator: Awins <odoo.expert.111@gmail.com>\n"
+"Language-Team: \n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: website_signup_moderation
+#. odoo-python
+#: code:addons/website_signup_moderation/models/res_users.py:0
+msgid ""
+"%(name)s (%(email)s) signed up on %(website)s. Approve or reject the account"
+" in Website > Signup Requests."
+msgstr "%(name)s（%(email)s）在 %(website)s 注册。请在 网站 > 注册申请 中批准或拒绝该账户。"
+
+#. module: website_signup_moderation
+#: model:mail.template,body_html:website_signup_moderation.mail_template_signup_rejected
+msgid ""
+"<div style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"    <p style=\"margin: 0px 0px 12px 0px;\">Hello <t t-out=\"object.name or ''\">Marc Demo</t>,</p>\n"
+"    <p style=\"margin: 0px 0px 12px 0px;\">Thank you for signing up at <t t-out=\"object.company_id.name or ''\">YourCompany</t>. We have reviewed your request and can't open an account for you.</p>\n"
+"    <p style=\"margin: 0px 0px 12px 0px;\" t-if=\"object.signup_reject_reason\">Reason: <t t-out=\"object.signup_reject_reason or ''\">We only open accounts for registered resellers.</t></p>\n"
+"    <p style=\"margin: 0px;\">If you think this is a mistake, simply reply to this email.<br/><t t-out=\"object.company_id.name or ''\">YourCompany</t></p>\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"    <p style=\"margin: 0px 0px 12px 0px;\">您好 <t t-out=\"object.name or ''\">Marc Demo</t>,</p>\n"
+"    <p style=\"margin: 0px 0px 12px 0px;\">感谢您在 <t t-out=\"object.company_id.name or ''\">YourCompany</t> 注册。我们已审核您的申请，无法为您开设账户。</p>\n"
+"    <p style=\"margin: 0px 0px 12px 0px;\" t-if=\"object.signup_reject_reason\">原因： <t t-out=\"object.signup_reject_reason or ''\">We only open accounts for registered resellers.</t></p>\n"
+"    <p style=\"margin: 0px;\">如果您认为这是误会，请直接回复此邮件。<br/><t t-out=\"object.company_id.name or ''\">YourCompany</t></p>\n"
+"</div>\n"
+"        "
+
+#. module: website_signup_moderation
+#: model:mail.template,body_html:website_signup_moderation.mail_template_signup_approved
+msgid ""
+"<div style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"    <p style=\"margin: 0px 0px 12px 0px;\">Hello <t t-out=\"object.name or ''\">Marc Demo</t>,</p>\n"
+"    <p style=\"margin: 0px 0px 12px 0px;\">Your account at <t t-out=\"object.company_id.name or ''\">YourCompany</t> has been approved. You can now sign in with <strong t-out=\"object.login or ''\">marc.demo@example.com</strong> and the password you chose when you signed up.</p>\n"
+"    <p style=\"margin: 16px 0px 16px 0px;\">\n"
+"        <a t-attf-href=\"{{ object.get_base_url() }}/web/login\" style=\"background-color: #875A7B; padding: 8px 16px; text-decoration: none; color: #fff; border-radius: 5px; font-size: 13px;\">Sign in</a>\n"
+"    </p>\n"
+"    <p style=\"margin: 0px;\">Welcome aboard,<br/><t t-out=\"object.company_id.name or ''\">YourCompany</t></p>\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"    <p style=\"margin: 0px 0px 12px 0px;\">您好 <t t-out=\"object.name or ''\">Marc Demo</t>,</p>\n"
+"    <p style=\"margin: 0px 0px 12px 0px;\">您在 <t t-out=\"object.company_id.name or ''\">YourCompany</t> 的账户已获批准。现在您可以使用 <strong t-out=\"object.login or ''\">marc.demo@example.com</strong> 和注册时设置的密码登录。</p>\n"
+"    <p style=\"margin: 16px 0px 16px 0px;\">\n"
+"        <a t-attf-href=\"{{ object.get_base_url() }}/web/login\" style=\"background-color: #875A7B; padding: 8px 16px; text-decoration: none; color: #fff; border-radius: 5px; font-size: 13px;\">登录</a>\n"
+"    </p>\n"
+"    <p style=\"margin: 0px;\">欢迎加入，<br/><t t-out=\"object.company_id.name or ''\">YourCompany</t></p>\n"
+"</div>\n"
+"        "
+
+#. module: website_signup_moderation
+#: model_terms:ir.ui.view,arch_db:website_signup_moderation.signup_pending
+msgid ""
+"<i class=\"fa fa-hourglass-half fa-2x text-muted mb-3\" role=\"img\" aria-"
+"label=\"Waiting\" title=\"Waiting\"/>"
+msgstr ""
+"<i class=\"fa fa-hourglass-half fa-2x text-muted mb-3\" role=\"img\" aria-"
+"label=\"等待中\" title=\"等待中\"/>"
+
+#. module: website_signup_moderation
+#: model_terms:ir.ui.view,arch_db:website_signup_moderation.signup_pending
+msgid "Account:"
+msgstr "账户："
+
+#. module: website_signup_moderation
+#: model:ir.model.fields,field_description:website_signup_moderation.field_signup_reject_wizard__user_ids
+msgid "Accounts"
+msgstr "账户"
+
+#. module: website_signup_moderation
+#: model:ir.model.fields,help:website_signup_moderation.field_res_config_settings__website_signup_approval
+#: model:ir.model.fields,help:website_signup_moderation.field_website__signup_approval
+msgid ""
+"Accounts created through the sign-up form stay archived until an approver "
+"accepts them."
+msgstr "通过注册表单创建的账户在审批人批准前保持归档状态。"
+
+#. module: website_signup_moderation
+#: model_terms:ir.ui.view,arch_db:website_signup_moderation.res_config_settings_view_form
+msgid ""
+"Accounts from the sign-up form can't sign in until an approver accepts them"
+msgstr "通过注册表单创建的账户在审批人批准前无法登录"
+
+#. module: website_signup_moderation
+#: model_terms:ir.ui.view,arch_db:website_signup_moderation.res_users_view_list_signup_requests
+msgid "Approve"
+msgstr "批准"
+
+#. module: website_signup_moderation
+#: model:ir.model.fields,field_description:website_signup_moderation.field_res_config_settings__website_signup_approval
+#: model:ir.model.fields,field_description:website_signup_moderation.field_website__signup_approval
+msgid "Approve New Sign-ups"
+msgstr "审批新注册"
+
+#. module: website_signup_moderation
+#: model_terms:ir.ui.view,arch_db:website_signup_moderation.view_users_form_signup_approval
+msgid "Approve Sign-up"
+msgstr "批准注册"
+
+#. module: website_signup_moderation
+#: model_terms:ir.ui.view,arch_db:website_signup_moderation.res_config_settings_view_form
+msgid "Approve new sign-ups"
+msgstr "审批新注册"
+
+#. module: website_signup_moderation
+#. odoo-python
+#: code:addons/website_signup_moderation/models/res_users.py:0
+msgid "Approve sign-up of %s"
+msgstr "审批 %s 的注册"
+
+#. module: website_signup_moderation
+#: model:ir.model.fields.selection,name:website_signup_moderation.selection__res_users__signup_approval_state__approved
+#: model_terms:ir.ui.view,arch_db:website_signup_moderation.res_users_view_search_signup_requests
+msgid "Approved"
+msgstr "已批准"
+
+#. module: website_signup_moderation
+#: model_terms:ir.ui.view,arch_db:website_signup_moderation.signup_pending
+msgid "Back to the website"
+msgstr "返回网站"
+
+#. module: website_signup_moderation
+#: model_terms:ir.ui.view,arch_db:website_signup_moderation.signup_reject_wizard_view_form
+msgid "Cancel"
+msgstr "取消"
+
+#. module: website_signup_moderation
+#: model:ir.model.fields,help:website_signup_moderation.field_res_config_settings__website_signup_trusted_domains
+#: model:ir.model.fields,help:website_signup_moderation.field_website__signup_trusted_domains
+msgid ""
+"Comma-separated email domains (e.g. acme.com, partner.org) whose sign-ups "
+"are approved right away."
+msgstr "以逗号分隔的邮箱域名（例如 acme.com, partner.org），这些域名的注册将立即获得批准。"
+
+#. module: website_signup_moderation
+#: model:ir.model,name:website_signup_moderation.model_res_config_settings
+msgid "Config Settings"
+msgstr "配置设置"
+
+#. module: website_signup_moderation
+#: model:ir.model.fields,field_description:website_signup_moderation.field_signup_reject_wizard__create_uid
+msgid "Created by"
+msgstr "创建人"
+
+#. module: website_signup_moderation
+#: model:ir.model.fields,field_description:website_signup_moderation.field_signup_reject_wizard__create_date
+msgid "Created on"
+msgstr "创建日期"
+
+#. module: website_signup_moderation
+#: model:ir.model.fields,field_description:website_signup_moderation.field_signup_reject_wizard__display_name
+msgid "Display Name"
+msgstr "显示名称"
+
+#. module: website_signup_moderation
+#: model:ir.model.fields,field_description:website_signup_moderation.field_signup_reject_wizard__id
+msgid "ID"
+msgstr "ID"
+
+#. module: website_signup_moderation
+#: model:ir.model.fields,field_description:website_signup_moderation.field_signup_reject_wizard__write_uid
+msgid "Last Updated by"
+msgstr "最后更新人"
+
+#. module: website_signup_moderation
+#: model:ir.model.fields,field_description:website_signup_moderation.field_signup_reject_wizard__write_date
+msgid "Last Updated on"
+msgstr "最后更新时间"
+
+#. module: website_signup_moderation
+#: model_terms:ir.actions.act_window,help:website_signup_moderation.action_signup_requests
+msgid "No sign-up is waiting for approval"
+msgstr "没有待审批的注册"
+
+#. module: website_signup_moderation
+#. odoo-python
+#: code:addons/website_signup_moderation/models/res_users.py:0
+msgid "Only Signup Approvers can approve or reject sign-ups."
+msgstr "只有注册审批人可以批准或拒绝注册。"
+
+#. module: website_signup_moderation
+#: model:ir.model.fields,field_description:website_signup_moderation.field_signup_reject_wizard__reason
+msgid "Reason"
+msgstr "原因"
+
+#. module: website_signup_moderation
+#: model:res.groups,comment:website_signup_moderation.group_signup_approver
+msgid ""
+"Receives an activity for every website sign-up waiting for approval and can "
+"approve or reject it."
+msgstr "每个待审批的网站注册都会为其创建一项活动，并可批准或拒绝。"
+
+#. module: website_signup_moderation
+#: model_terms:ir.ui.view,arch_db:website_signup_moderation.res_users_view_list_signup_requests
+msgid "Reject"
+msgstr "拒绝"
+
+#. module: website_signup_moderation
+#. odoo-python
+#: code:addons/website_signup_moderation/models/res_users.py:0
+#: model_terms:ir.ui.view,arch_db:website_signup_moderation.signup_reject_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:website_signup_moderation.view_users_form_signup_approval
+msgid "Reject Sign-up"
+msgstr "拒绝注册"
+
+#. module: website_signup_moderation
+#: model:ir.model,name:website_signup_moderation.model_signup_reject_wizard
+msgid "Reject Website Sign-up"
+msgstr "拒绝网站注册"
+
+#. module: website_signup_moderation
+#: model_terms:ir.ui.view,arch_db:website_signup_moderation.signup_reject_wizard_view_form
+msgid "Reject and Send"
+msgstr "拒绝并发送"
+
+#. module: website_signup_moderation
+#: model:ir.model.fields.selection,name:website_signup_moderation.selection__res_users__signup_approval_state__rejected
+#: model_terms:ir.ui.view,arch_db:website_signup_moderation.res_users_view_search_signup_requests
+msgid "Rejected"
+msgstr "已拒绝"
+
+#. module: website_signup_moderation
+#: model:ir.model.fields,field_description:website_signup_moderation.field_res_users__signup_reject_reason
+msgid "Rejection Reason"
+msgstr "拒绝原因"
+
+#. module: website_signup_moderation
+#: model:ir.model.fields,help:website_signup_moderation.field_signup_reject_wizard__reason
+msgid "Sent to the person in the rejection email and kept on the account."
+msgstr "将在拒绝邮件中发送给对方，并保存在账户上。"
+
+#. module: website_signup_moderation
+#: model:mail.template,description:website_signup_moderation.mail_template_signup_approved
+msgid "Sent when an approver accepts a website sign-up"
+msgstr "审批人批准网站注册时发送"
+
+#. module: website_signup_moderation
+#: model:mail.template,description:website_signup_moderation.mail_template_signup_rejected
+msgid "Sent when an approver rejects a website sign-up, with the reason"
+msgstr "审批人拒绝网站注册时发送，并附上原因"
+
+#. module: website_signup_moderation
+#: model:ir.model.fields,help:website_signup_moderation.field_res_users__signup_approval_state
+msgid ""
+"Set on accounts created through the website sign-up form while approval is "
+"switched on."
+msgstr "在开启审批时，通过网站注册表单创建的账户会设置此字段。"
+
+#. module: website_signup_moderation
+#: model:ir.model.fields,field_description:website_signup_moderation.field_res_users__signup_approval_state
+#: model:mail.activity.type,name:website_signup_moderation.mail_activity_signup_approval
+msgid "Sign-up Approval"
+msgstr "注册审批"
+
+#. module: website_signup_moderation
+#. odoo-python
+#: code:addons/website_signup_moderation/models/res_users.py:0
+msgid "Sign-up approved by %s."
+msgstr "注册已由 %s 批准。"
+
+#. module: website_signup_moderation
+#. odoo-python
+#: code:addons/website_signup_moderation/models/res_users.py:0
+msgid "Sign-up rejected by %(user)s: %(reason)s"
+msgstr "注册已被 %(user)s 拒绝：%(reason)s"
+
+#. module: website_signup_moderation
+#: model_terms:ir.ui.view,arch_db:website_signup_moderation.view_users_form_signup_approval
+msgid "Sign-up rejected:"
+msgstr "注册已拒绝："
+
+#. module: website_signup_moderation
+#: model_terms:ir.ui.view,arch_db:website_signup_moderation.res_config_settings_view_form
+msgid "Sign-ups from these email domains are approved right away."
+msgstr "来自这些邮箱域名的注册会立即获得批准。"
+
+#. module: website_signup_moderation
+#: model_terms:ir.ui.view,arch_db:website_signup_moderation.res_users_view_list_signup_requests
+msgid "Signed Up On"
+msgstr "注册日期"
+
+#. module: website_signup_moderation
+#: model:res.groups,name:website_signup_moderation.group_signup_approver
+msgid "Signup Approver"
+msgstr "注册审批人"
+
+#. module: website_signup_moderation
+#: model:ir.actions.act_window,name:website_signup_moderation.action_signup_requests
+#: model:ir.ui.menu,name:website_signup_moderation.menu_signup_requests
+#: model_terms:ir.ui.view,arch_db:website_signup_moderation.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:website_signup_moderation.res_users_view_list_signup_requests
+#: model_terms:ir.ui.view,arch_db:website_signup_moderation.res_users_view_search_signup_requests
+msgid "Signup Requests"
+msgstr "注册申请"
+
+#. module: website_signup_moderation
+#: model_terms:ir.ui.view,arch_db:website_signup_moderation.res_users_view_search_signup_requests
+msgid "Status"
+msgstr "状态"
+
+#. module: website_signup_moderation
+#: model_terms:ir.actions.act_window,help:website_signup_moderation.action_signup_requests
+msgid ""
+"Switch on \"Approve new sign-ups\" in Website settings. New accounts from "
+"the sign-up form will show up here."
+msgstr "在网站设置中开启“审批新注册”。通过注册表单创建的新账户将显示在这里。"
+
+#. module: website_signup_moderation
+#: model_terms:ir.ui.view,arch_db:website_signup_moderation.signup_pending
+msgid "Thanks, your account is waiting for approval"
+msgstr "谢谢，您的账户正在等待审批"
+
+#. module: website_signup_moderation
+#: model_terms:ir.ui.view,arch_db:website_signup_moderation.signup_reject_wizard_view_form
+msgid ""
+"The account stays archived. The reason is emailed to the person and kept on "
+"the account."
+msgstr "账户保持归档状态。原因会通过邮件发送给对方，并保存在账户上。"
+
+#. module: website_signup_moderation
+#: model_terms:ir.ui.view,arch_db:website_signup_moderation.view_users_form_signup_approval
+msgid ""
+"This account was created through the website sign-up form and is waiting for"
+" approval."
+msgstr "此账户通过网站注册表单创建，正在等待审批。"
+
+#. module: website_signup_moderation
+#: model:ir.model.fields,field_description:website_signup_moderation.field_res_config_settings__website_signup_trusted_domains
+#: model:ir.model.fields,field_description:website_signup_moderation.field_website__signup_trusted_domains
+msgid "Trusted Email Domains"
+msgstr "受信任的邮箱域名"
+
+#. module: website_signup_moderation
+#: model:ir.model,name:website_signup_moderation.model_res_users
+msgid "User"
+msgstr "用户"
+
+#. module: website_signup_moderation
+#: model:ir.model.fields.selection,name:website_signup_moderation.selection__res_users__signup_approval_state__pending
+#: model_terms:ir.ui.view,arch_db:website_signup_moderation.res_users_view_search_signup_requests
+msgid "Waiting for Approval"
+msgstr "等待审批"
+
+#. module: website_signup_moderation
+#: model_terms:ir.ui.view,arch_db:website_signup_moderation.signup_pending
+msgid ""
+"We have received your sign-up. Someone from our team will review it, and "
+"we'll email you as soon as you can sign in."
+msgstr "我们已收到您的注册。我们的团队会进行审核，您可以登录时我们会发送邮件通知您。"
+
+#. module: website_signup_moderation
+#: model:ir.model,name:website_signup_moderation.model_website
+msgid "Website"
+msgstr "网站"
+
+#. module: website_signup_moderation
+#: model:mail.template,name:website_signup_moderation.mail_template_signup_approved
+msgid "Website: Sign-up Approved"
+msgstr "网站：注册已批准"
+
+#. module: website_signup_moderation
+#: model:mail.template,name:website_signup_moderation.mail_template_signup_rejected
+msgid "Website: Sign-up Rejected"
+msgstr "网站：注册已拒绝"
+
+#. module: website_signup_moderation
+#: model:mail.template,subject:website_signup_moderation.mail_template_signup_approved
+msgid "Your account at {{ object.company_id.name }} is approved"
+msgstr "您在 {{ object.company_id.name }} 的账户已获批准"
+
+#. module: website_signup_moderation
+#. odoo-python
+#: code:addons/website_signup_moderation/controllers/main.py:0
+msgid ""
+"Your account is waiting for approval. We'll email you as soon as you can "
+"sign in."
+msgstr "您的账户正在等待审批。您可以登录时我们会发送邮件通知您。"
+
+#. module: website_signup_moderation
+#: model:mail.template,subject:website_signup_moderation.mail_template_signup_rejected
+msgid "Your sign-up at {{ object.company_id.name }}"
+msgstr "您在 {{ object.company_id.name }} 的注册"
+
+#. module: website_signup_moderation
+#. odoo-python
+#: code:addons/website_signup_moderation/controllers/main.py:0
+msgid "Your sign-up was not approved."
+msgstr "您的注册未获批准。"
+
+#. module: website_signup_moderation
+#: model_terms:ir.ui.view,arch_db:website_signup_moderation.res_config_settings_view_form
+msgid "acme.com, partner.org"
+msgstr "acme.com, partner.org"
+
+#. module: website_signup_moderation
+#: model_terms:ir.ui.view,arch_db:website_signup_moderation.signup_reject_wizard_view_form
+msgid "e.g. We only open accounts for registered resellers."
+msgstr "例如：我们只为注册经销商开设账户。"

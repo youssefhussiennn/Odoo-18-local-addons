@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_signup_reject_wizard,signup.reject.wizard,model_signup_reject_wizard,group_signup_approver,1,1,1,1
