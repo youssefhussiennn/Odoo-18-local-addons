@@ -41,4 +41,22 @@
 		<field name="target">new</field>
 	</record>
 
+	<record id="purchase_requisition_form_inherit_vendors" model="ir.ui.view">
+		<field name="name">purchase.requisition.form.inherit.vendors</field>
+		<field name="model">purchase.requisition</field>
+		<field name="inherit_id" ref="purchase_requisition.view_purchase_requisition_form"/>
+		<field name="arch" type="xml">
+			<xpath expr="//form/header" position="inside">
+				<button name="action_create_vendor_rfqs"
+						type="object"
+						string="Create RFQs"
+						class="btn-primary"
+						invisible="not vendor_ids"/>
+			</xpath>
+			<xpath expr="//field[@name='vendor_id']" position="replace">
+				<field name="vendor_ids" widget="many2many_tags"/>
+			</xpath>
+		</field>
+	</record>
+
 </odoo>

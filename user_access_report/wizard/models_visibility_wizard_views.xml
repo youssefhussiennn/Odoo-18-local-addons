@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_models_visibility_wizard_form" model="ir.ui.view">
+        <field name="name">user.models.visibility.wizard.form</field>
+        <field name="model">user.models.visibility.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Models Visibility Report">
+                <group>
+                    <field name="model_ids" widget="many2many_tags"
+                           options="{'no_create': True}"
+                           placeholder="All models"/>
+                    <field name="user_ids" widget="many2many_tags"
+                           options="{'no_create': True}"
+                           placeholder="All internal users"/>
+                </group>
+                <footer>
+                    <button name="action_print" string="Print" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Menu: Settings > Users & Companies -->
+    <record id="action_models_visibility_wizard" model="ir.actions.act_window">
+        <field name="name">Models Visibility Report</field>
+        <field name="res_model">user.models.visibility.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Users list / form: Action menu, pre-fills selected users -->
+    <record id="action_models_visibility_wizard_users" model="ir.actions.act_window">
+        <field name="name">Models Visibility Report</field>
+        <field name="res_model">user.models.visibility.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="base.model_res_users"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="groups_id" eval="[(4, ref('base.group_system'))]"/>
+    </record>
+</odoo>

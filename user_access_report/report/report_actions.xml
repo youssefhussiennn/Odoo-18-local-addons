@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Not bound to any Print menu: opened from the wizard only -->
+    <record id="report_user_models_visibility" model="ir.actions.report">
+        <field name="name">Models Visibility Report</field>
+        <field name="model">user.models.visibility.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">user_access_report.models</field>
+        <field name="report_file">user_access_report.models</field>
+        <field name="print_report_name">'Models Visibility Report'</field>
+    </record>
+</odoo>

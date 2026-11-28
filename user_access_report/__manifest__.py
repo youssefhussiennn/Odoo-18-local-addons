@@ -1,28 +1,20 @@
-# -*- coding: utf-8 -*-
 {
-    'name': "User Access Export",
-
-    'summary': """
-        Export CRUD permissions of selected users on chosen models""",
-
-    'description': """
-        Export CRUD permissions of selected users on chosen models
-    """,
-
-    'author': "Youssef",
-    'website': "",
-
-
-    'category': 'Uncategorized',
-    'version': '0.1',
-    "application": False,
+    'name': 'Models Visibility Report',
+    'version': '18.0.1.0.0',
+    'category': 'Administration',
+    'summary': 'One-click PDF of every model and which users can see it',
+    'author': 'Ahmed Farouk',
     'depends': ['base'],
-
+    'external_dependencies': {
+        'python': ['reportlab', 'arabic_reshaper', 'bidi'],
+    },
     'data': [
-        "security/ir.model.access.csv",
-        "views/menu.xml",
-        "wizard/user_access_wizard_views.xml",
-        # "reports/user_access_report_templates.xml",  
-        
+        'security/ir.model.access.csv',
+        'report/report_actions.xml',
+        'wizard/models_visibility_wizard_views.xml',
+        'views/menu.xml',
     ],
+    'installable': True,
+    'application': False,
+    'license': 'LGPL-3',
 }

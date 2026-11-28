@@ -4,4 +4,4 @@ from . import res_partner
 from . import vendor_quote_history
 from . import purchase_order
 from . import purchase_requisition_line
-from . import purchase_requisition
+# from . import purchase_requisition

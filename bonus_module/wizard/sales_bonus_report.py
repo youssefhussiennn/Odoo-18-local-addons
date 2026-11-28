@@ -32,7 +32,13 @@ class SalesBonusReport(models.TransientModel):
             'partner_id': self.partner_id.id if self.partner_id else False
         }
 
-        domain = [('commission_type', '!=', 'بونص عملاء')]   ## Just add it for Euro server
+        domain = [('commission_type', 'not in', [
+            'بونص عملاء',
+            'عينات تجارب -ق تجارى',
+            'عينات تجارب - ق مزارع',
+            'عينات تجارب تحليل',
+            'عينات تجارب - ق بذرة',
+        ])]  ## Just add it for Euro server
         # domain = []
 
         if data['partner_id']:
@@ -86,7 +92,13 @@ class SalesBonusReport(models.TransientModel):
             'partner_id': self.partner_id.id if self.partner_id else False
         }
 
-        domain = [('commission_type', '!=', 'بونص عملاء')]   ## Just add it for Euro server
+        domain = [('commission_type', 'not in', [
+            'بونص عملاء',
+            'عينات تجارب -ق تجارى',
+            'عينات تجارب - ق مزارع',
+            'عينات تجارب تحليل',
+            'عينات تجارب - ق بذرة',
+        ])]  ## Just add it for Euro server
         # domain = []
 
         if data['partner_id']:

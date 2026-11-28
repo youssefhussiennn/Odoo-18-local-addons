@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_print_all_users_summary" model="ir.actions.server">
+        <field name="name">All Users - Groups Report</field>
+        <field name="model_id" ref="base.model_res_users"/>
+        <field name="state">code</field>
+        <field name="groups_id" eval="[(4, ref('base.group_system'))]"/>
+        <field name="code">
+users = env['res.users'].search([('share', '=', False)], order='name')
+action = env.ref('user_access_report.report_user_access_summary').report_action(users)
+        </field>
+    </record>
+
+    <record id="action_print_all_users_full" model="ir.actions.server">
+        <field name="name">All Users - Full Access Report</field>
+        <field name="model_id" ref="base.model_res_users"/>
+        <field name="state">code</field>
+        <field name="groups_id" eval="[(4, ref('base.group_system'))]"/>
+        <field name="code">
+users = env['res.users'].search([('share', '=', False)], order='name')
+action = env.ref('user_access_report.report_user_access_full').report_action(users)
+        </field>
+    </record>
+</odoo>

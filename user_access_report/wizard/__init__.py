@@ -1,3 +1,1 @@
-# -*- coding: utf-8 -*-
-
-from . import user_access_wizard
+from . import models_visibility_wizard
