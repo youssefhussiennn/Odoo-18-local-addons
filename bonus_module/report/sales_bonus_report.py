@@ -1,4 +1,5 @@
 from odoo import api, models, fields
+from ..bonus_utils import find_bonus
 
 
 class SalesBonusReportAbstract(models.AbstractModel):
@@ -12,6 +13,7 @@ class SalesBonusReportAbstract(models.AbstractModel):
 
         
         bonus_values = []
+        cache = {}
         sale_bonus_report = []
         
 
@@ -41,7 +43,9 @@ class SalesBonusReportAbstract(models.AbstractModel):
             
             sales_bonus = self.env['sales.bonus'].search([
                 ('partner_id', '=', partner_id),
-                ('product_based_ids.product_id', 'in', product_ids)  
+                '|',
+                ('product_based_ids.product_id', 'in', product_ids),
+                ('quantity_bonus_ids.product_id', 'in', product_ids),
             ])
             
             
@@ -53,8 +57,12 @@ class SalesBonusReportAbstract(models.AbstractModel):
                             bonus_values.append({
                                 'partner_id': partner_id,
                                 'product_id': product.id,
-                                'bonus': product_line.bonus
+                                'bonus': product_line.bonus,
+                                'date_start': bonus_record.date_start,
+                                'date_end': bonus_record.date_end,
                             })
+                bonus_values.extend(bonus_record._get_quantity_bonus_entries(
+                    partner_id, product_ids, cache))
                        
 
         
@@ -63,5 +71,6 @@ class SalesBonusReportAbstract(models.AbstractModel):
             'doc_model': 'account.invoice.report',
             'docs': sale_bonus_report,
             'data': data,
-            'bonus_values': bonus_values 
+            'bonus_values': bonus_values,
+            'find_bonus': find_bonus,
         }

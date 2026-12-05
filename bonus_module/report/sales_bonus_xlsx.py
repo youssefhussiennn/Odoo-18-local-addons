@@ -1,5 +1,6 @@
 from odoo import api, models, fields
 from datetime import datetime
+from ..bonus_utils import find_bonus
 
 class SalesBonusXlsx(models.AbstractModel):
     _name = 'report.bonus_module.sales_bonus_xlsx'
@@ -44,17 +45,11 @@ class SalesBonusXlsx(models.AbstractModel):
             total_quantity += record.quantity
             total_amount += record.price_subtotal
 
-            found_bonus = False
-            bonus_value = 0
-            for b in data['bonus_values']:
-                if b['partner_id'] == record.partner_id.id and b['product_id'] == record.product_id.product_tmpl_id.id:
-                    bonus_value = b['bonus']
-                    found_bonus = True
-                    break
-
-            if found_bonus:
-                total_bonus = (bonus_value / 100) * record.price_subtotal
-                total_bonus_sum += total_bonus
+            bonus_value = find_bonus(
+                data['bonus_values'], record.partner_id.id,
+                record.product_id.product_tmpl_id.id, record.invoice_date)
+            if bonus_value is not None:
+                total_bonus_sum += (bonus_value / 100) * record.price_subtotal
 
         totals_row = 2
         
@@ -83,27 +78,14 @@ class SalesBonusXlsx(models.AbstractModel):
             sheet.write(row, 4, record.quantity, content_style)
             sheet.write(row, 5, record.price_subtotal, monetary_format)
 
-            found_bonus = False
-            for b in data['bonus_values']:
-
-                if b['partner_id'] == record.partner_id.id and b['product_id'] == record.product_id.product_tmpl_id.id:
-                    
-                    date_start = fields.Datetime.from_string(b['date_start'])
-                    date_end = fields.Datetime.from_string(b['date_end'])
-                    invoice_date = fields.Datetime.from_string(record.invoice_date)
-
-                    # Check if the invoice date is within the bonus date range
-                    if date_start <= invoice_date <= date_end:
-                        sheet.write(row, 6, b['bonus'], content_style)
-                        bonus_value = b['bonus']
-                        found_bonus = True
-                        break
-
-            if not found_bonus:
+            bonus_value = find_bonus(
+                data['bonus_values'], record.partner_id.id,
+                record.product_id.product_tmpl_id.id, record.invoice_date)
+            if bonus_value is None:
                 sheet.write(row, 6, 'N/A', content_style)
-
-            if found_bonus:
+            else:
+                sheet.write(row, 6, bonus_value, content_style)
                 total_bonus = (bonus_value / 100) * record.price_subtotal
                 sheet.write(row, 7, total_bonus, monetary_format)
-            
+
             row += 1

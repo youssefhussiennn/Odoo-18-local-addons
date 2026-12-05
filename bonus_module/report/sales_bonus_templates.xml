@@ -77,14 +77,11 @@
                                     <t t-esc="d['price_subtotal']"/>
                                 </td>
                                 <td>
-                                    <t t-set="found_bonus" t-value="False"/>
-                                    <t t-foreach="bonus_values" t-as="b">
-                                        <t t-if="b['partner_id'] == d['partner_id'].id and b['product_id'] == d['product_id'].id">
-                                            <t t-esc="b['bonus']"/>
-                                            <t t-set="found_bonus" t-value="True"/>
-                                        </t>
+                                    <t t-set="bonus" t-value="find_bonus(bonus_values, d['partner_id'].id, d['product_id'].product_tmpl_id.id, d['invoice_date'])"/>
+                                    <t t-if="bonus is not None">
+                                        <t t-esc="bonus"/>
                                     </t>
-                                    <t t-if="not found_bonus">
+                                    <t t-else="">
                                         N/A
                                     </t>
                                 </td>

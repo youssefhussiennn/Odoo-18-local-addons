@@ -1,5 +1,6 @@
 from odoo import api, models, fields
 from datetime import datetime
+from ..bonus_utils import find_bonus
 
 class SalesBonusXlsxSummary(models.AbstractModel):
     _name = 'report.bonus_module.sales_bonus_xlsx_summary'
@@ -49,7 +50,8 @@ class SalesBonusXlsxSummary(models.AbstractModel):
                     'quantity': 0,
                     'amount': 0,
                     'bonus': 0,
-                    'bonus_percentage': 0
+                    'bonus_percentage': 0,
+                    'percentages': set(),
                 }
 
             product_totals[product_key]['quantity'] += record.quantity
@@ -57,19 +59,16 @@ class SalesBonusXlsxSummary(models.AbstractModel):
             total_quantity += record.quantity
             total_amount += record.price_subtotal
 
-            # Find the bonus percentage for the product and partner
-            found_bonus = False
-            for b in data['bonus_values']:
-                if b['partner_id'] == record.partner_id.id and b['product_id'] == record.product_id.product_tmpl_id.id:
-                    product_totals[product_key]['bonus_percentage'] = b['bonus']
-                    found_bonus = True
-                    break
-
-            if found_bonus:
-                total_bonus = (product_totals[product_key]['bonus_percentage'] / 100) * record.price_subtotal
+            # Find the bonus percentage (quantity exceptions win when matched)
+            bonus_perc = find_bonus(
+                data['bonus_values'], record.partner_id.id,
+                record.product_id.product_tmpl_id.id, record.invoice_date)
+            if bonus_perc is not None:
+                total_bonus = (bonus_perc / 100) * record.price_subtotal
                 product_totals[product_key]['bonus'] += total_bonus
+                product_totals[product_key]['percentages'].add(bonus_perc)
+                product_totals[product_key]['bonus_percentage'] = bonus_perc
                 total_bonus_sum += total_bonus
-
 
         sheet.write(3, 0, 'Total Amount', header_style)
         sheet.write(3, 1, total_amount, monetary_format)
@@ -90,6 +89,9 @@ class SalesBonusXlsxSummary(models.AbstractModel):
             sheet.write(row, 0, totals['product_name'], content_style)
             sheet.write(row, 1, totals['quantity'], content_style)
             sheet.write(row, 2, totals['amount'], monetary_format)
+            if len(totals['percentages']) > 1 and totals['amount']:
+                # several % applied (quantity exceptions): weighted average
+                totals['bonus_percentage'] = totals['bonus'] / totals['amount'] * 100
             sheet.write(row, 3, totals['bonus_percentage'], monetary_format)
             sheet.write(row, 4, totals['bonus'], monetary_format)
             row += 1
