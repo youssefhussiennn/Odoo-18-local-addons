@@ -116,8 +116,8 @@ QUANTITY_OPERATORS = [
     ('=', 'Equals (=)'),
     ('>', 'Greater than (>)'),
     ('>=', 'Greater than or equal (>=)'),
-    ('<', 'Less than (<)'),
-    ('<=', 'Less than or equal (<=)'),
+    # ('<', 'Less than (<)'),
+    # ('<=', 'Less than or equal (<=)'),
 ]
 
 
