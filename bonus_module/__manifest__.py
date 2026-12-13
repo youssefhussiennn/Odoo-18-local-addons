@@ -10,7 +10,7 @@
     'website': "",
 
     'category': 'Uncategorized',
-    'version': '18.0',
+    'version': '18.0.1.1',
 
     # any module necessary for this one to work correctly
     'depends': ['sale_management', 'account', 'report_xlsx'],
