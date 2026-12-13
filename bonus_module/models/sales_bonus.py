@@ -21,7 +21,7 @@ class SalesBonus(models.Model):
     partner_id = fields.Many2many('res.partner', string='Partner',
                                         help="Partner")
     bonus_type = fields.Selection(
-        string="Bonus Type",
+        string="Bonus Type", 
         selection=[('product_based', 'Product Based'),], help="Type of Bonus")
     
     std_bonus_perc = fields.Float(string='Standard Bonus Percentage',
