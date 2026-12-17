@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="spark_journal_pdf.PivotButtons" t-inherit="web.PivotView.Buttons" t-inherit-mode="extension">
+        <xpath expr="//button[hasclass('o_pivot_download')]" position="after">
+            <button class="btn btn-secondary o_pivot_html_export"
+                    t-att-disabled="!model.hasData() || !model.metaData.activeMeasures.length"
+                    t-on-click="() => env.services.spark_pivot_pdf.exportHtml(model, env)"
+                    data-tooltip="Download as HTML (horizontal scrollbar)">
+                <i class="fa fa-file-code-o"/> HTML
+            </button>
+        </xpath>
+    </t>
+</templates>

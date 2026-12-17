@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="paperformat_journal_pivot" model="report.paperformat">
+        <field name="name">Journal Pivot PDF</field>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">6</field>
+        <field name="margin_bottom">12</field>
+        <field name="margin_left">6</field>
+        <field name="margin_right">6</field>
+        <field name="header_spacing">0</field>
+        <field name="dpi">96</field>
+        <field name="disable_shrinking" eval="True"/>
+    </record>
+
+    <record id="action_report_journal_pivot" model="ir.actions.report">
+        <field name="name">Journal Items Pivot</field>
+        <field name="model">account.move.line</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">journal_pdf.journal_pivot</field>
+        <field name="report_file">journal_pdf.journal_pivot</field>
+        <field name="paperformat_id" ref="paperformat_journal_pivot"/>
+    </record>
+
+    <template id="journal_pivot">
+        <t t-call="web.html_container">
+            <t t-call="journal_pdf.journal_pivot_body"/>
+        </t>
+    </template>
+
+    <!-- On-screen version: same content in a container with a horizontal scrollbar -->
+    <template id="journal_pivot_screen">
+        <html>
+            <head>
+                <meta charset="utf-8"/>
+                <meta name="viewport" content="width=device-width, initial-scale=1"/>
+                <title><t t-esc="title"/></title>
+                <style>
+                    html, body { margin: 0; background: #eef2f6; }
+                    .sp-page { background: #fff; margin: 0; }
+                    .sp-scroll { overflow-x: scroll; overflow-y: visible; width: 100%; padding-bottom: 6px; }
+                    .sp-scroll table.sp-pivot { width: auto; min-width: 100%; }
+                    .sp-scroll th.sp-corner, .sp-scroll td.sp-label { position: sticky; left: 0; z-index: 2; }
+                    .sp-scroll td.sp-label { background: #fff; }
+                    .sp-head, .sp-facets, .sp-foot { position: sticky; left: 0; }
+                    .sp-toolbar { padding: 8px 12px; background: #fff; border-bottom: 1px solid #dde5ee; font-family: Arial, sans-serif; font-size: 12px; color: #35506b; }
+                    @media print { .sp-toolbar { display: none; } .sp-scroll { overflow: visible; } }
+                </style>
+            </head>
+            <body>
+                                <div class="sp-page"><t t-call="journal_pdf.journal_pivot_body"/></div>
+            </body>
+        </html>
+    </template>
+
+    <template id="journal_pivot_body">
+        <t>
+            <style>
+                body { font-family: 'Cairo', 'Noto Sans Arabic', 'DejaVu Sans', Arial, sans-serif; color: #1f2d3d; font-size: 11px; }
+                .sp-head { background: #0a7bc4; color: #fff; padding: 14px 18px; border-bottom: 4px solid #1b7d3a; }
+                .sp-head table { width: 100%; }
+                .sp-title { font-size: 22px; font-weight: bold; margin: 0; }
+                .sp-sub { font-size: 11px; opacity: .9; margin-top: 3px; }
+                .sp-logo { background: #fff; padding: 4px 10px; border-radius: 4px; }
+                .sp-logo img { height: 40px; }
+                .sp-facets { margin: 10px 0 8px 0; }
+                .sp-chip { display: inline-block; border: 1px solid #c9d6e2; background: #f2f7fb; border-radius: 10px;
+                           padding: 2px 9px; margin: 0 4px 4px 0; font-size: 10px; color: #35506b; }
+                table.sp-pivot { width: 100%; border-collapse: collapse; margin-top: 6px; table-layout: fixed; }
+                table.sp-pivot th { background: #1b7d3a; color: #fff; padding: 5px 7px; border: 1px solid #fff; text-align: center; font-weight: bold; }
+                table.sp-pivot th.sp-corner { text-align: left; }
+                table.sp-pivot th.sp-measure { background: #3f9a5a; font-weight: normal; }
+                table.sp-pivot td { white-space: nowrap; padding: 4px 7px; border-bottom: 1px solid #e3eaf1; }
+                table.sp-pivot tr:nth-child(even) td { background: #f5f9fc; }
+                table.sp-pivot td.sp-num { text-align: right; white-space: nowrap; font-family: 'DejaVu Sans Mono', monospace; }
+                table.sp-pivot td.sp-label { text-align: left; unicode-bidi: plaintext; white-space: nowrap; overflow: hidden; }
+                table.sp-pivot tr.sp-total td { background: #0a7bc4 !important; color: #fff; font-weight: bold; border: none; }
+                table.sp-pivot tr.sp-group td { font-weight: bold; background: #e6f0f8 !important; }
+                .sp-neg { color: #c0392b; }
+                tr.sp-total .sp-neg { color: #ffd2cc; }
+                .sp-foot { margin-top: 10px; font-size: 9px; color: #7a8a99; }
+                tr { page-break-inside: avoid; }
+                thead { display: table-header-group; }
+            </style>
+            <div class="sp-head">
+                <table>
+                    <tr>
+                        <td>
+                            <div class="sp-title" dir="auto"><t t-esc="title"/></div>
+                            <div class="sp-sub"><t t-esc="company"/> | Journal Items | <t t-esc="printed_on"/></div>
+                        </td>
+                        <td style="text-align:right; width:140px;">
+                            <span class="sp-logo" t-if="logo"><img t-att-src="'data:image/png;base64,%s' % logo"/></span>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="sp-facets" t-if="facets">
+                <t t-foreach="facets" t-as="f">
+                    <span class="sp-chip" dir="auto"><t t-esc="f"/></span>
+                </t>
+            </div>
+
+            <div class="sp-scroll">
+            <table class="sp-pivot" t-att-style="'min-width:%spx' % layout['table_px']">
+                <colgroup>
+                    <col t-att-style="'width:%spx' % layout['label_px']"/>
+                    <t t-foreach="measures" t-as="m"><col t-att-style="'width:%spx' % layout['num_px']"/></t>
+                </colgroup>
+                <thead>
+                    <t t-foreach="headers" t-as="hrow">
+                        <tr>
+                            <t t-foreach="hrow" t-as="cell">
+                                <t t-if="hrow_first and cell_first">
+                                    <!-- Odoo already supplies the empty corner cell as the first header cell -->
+                                    <th class="sp-corner" t-att-rowspan="corner_rowspan"><t t-esc="row_title"/></th>
+                                </t>
+                                <t t-else="">
+                                    <th t-att-colspan="cell.get('colspan') or 1" t-att-rowspan="cell.get('rowspan') or 1" dir="auto">
+                                        <t t-esc="cell.get('title')"/>
+                                    </th>
+                                </t>
+                            </t>
+                        </tr>
+                    </t>
+                    <tr>
+                        <t t-if="not headers"><th class="sp-corner"><t t-esc="row_title"/></th></t>
+                        <t t-foreach="measures" t-as="m">
+                            <th class="sp-measure"><t t-esc="m"/></th>
+                        </t>
+                    </tr>
+                </thead>
+                <tbody>
+                    <t t-foreach="rows" t-as="row">
+                        <tr t-att-class="'sp-total' if row_first else ('sp-group' if row.get('bold') else '')">
+                            <td class="sp-label" t-att-style="'padding-left:%spx' % (7 + (row.get('indent') or 0) * 14)" dir="auto">
+                                <t t-esc="row.get('title')"/>
+                            </td>
+                            <t t-foreach="row.get('values') or []" t-as="v">
+                                <td t-att-class="'sp-num sp-neg' if str(v).startswith('-') else 'sp-num'"><t t-esc="v"/></td>
+                            </t>
+                        </tr>
+                    </t>
+                </tbody>
+            </table>
+            </div>
+            <div class="sp-foot">Printed by <t t-esc="printed_by"/> on <t t-esc="printed_on"/></div>
+        </t>
+    </template>
+</odoo>
