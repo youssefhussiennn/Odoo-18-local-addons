@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import operator as _op
 
-from odoo import fields
+from odoo import fields # pyright: ignore[reportMissingImports]
 
 QUANTITY_OPERATORS = {
     '=': _op.eq,
